@@ -16,6 +16,7 @@ PAGES = [
     ("student-b-skills.html", "Student EF · B — systems that fit you", "student"),
     ("student-c-process.html", "Student EF · C — inside a session", "student"),
     ("student-d-video.html", "Student EF · D — on the call", "student"),
+    ("student-e-combined.html", "Student EF · E — A + D combined", "student"),
 ]
 
 
@@ -865,6 +866,155 @@ STU_D = f"""
 {bottom("Start with one call.", "A free 30-minute discovery call — for you, or for someone you’re supporting. On video, of course.")}
 """
 
+# ---------- Student E: D's layout + A's headline and what/who/how ----------
+REASONS = [
+    "Academics / school support (Build confidence, structure, and skills for school and coursework)",
+    "Career development (Navigate job search, career changes, and next steps)",
+    "College transition (Prepare for independence, structure, and success in college)",
+    "Elementary Executive Function enrichment (Develop foundational skills, flexibility, resilience)",
+    "Executive functioning / self-management (Improve organization, focus, follow-through)",
+    "Life management (Create effective routines and take ownership of daily responsibilities)",
+    "Social or communication skills (Strengthen relationships, flexibility, conflict)",
+    "Work performance (Improve productivity, communication, balance)",
+]
+SOURCES = [
+    ("Web Search (Organic)", "Web Search"),
+    ("Referral", "Professional Referral"),
+    ("Social media", "Social media"),
+    ("Current/Past Client", "Friend/Colleague"),
+    ("Other", "Other"),
+]
+REQ = ' <span class="req">*</span>'
+
+
+def contact_form(key, dark=False):
+    """Mirrors the fields and behavior of nfil.net/contact-us without sending anything."""
+    def text(name, label, maxlen, mode="text"):
+        return (f'<div class="field"><label for="{key}-{name}">{label}{REQ}</label>'
+                f'<input type="text" inputmode="{mode}" id="{key}-{name}" name="{name}" maxlength="{maxlen}" aria-required="true"></div>')
+
+    def select(name, label, options, hidden=False):
+        opts = '<option value="-None-">-None-</option>' + "".join(f'<option value="{v}">{t}</option>' for v, t in options)
+        return (f'<div class="field" data-row="{name}"{" hidden" if hidden else ""}><label for="{key}-{name}">{label}{REQ}</label>'
+                f'<select id="{key}-{name}" name="{name}" aria-required="true">{opts}</select></div>')
+
+    reasons = [(r, r) for r in REASONS] + [("Other", "Other (Please share additional context below)")]
+    return f"""<form class="form-card cform{' dark' if dark else ''}" novalidate>
+  <h3>Book a free discovery call</h3>
+  <p class="form-sub">Tell us what’s going on. We’ll follow up to schedule.</p>
+  <div class="field-row">{text("first", "First Name", 40)}{text("last", "Last Name", 80)}</div>
+  <div class="field-row">{text("email", "Email", 100, "email")}{text("phone", "Phone", 30, "tel")}</div>
+  {select("reason", "What's the main reason you're reaching out right now?", reasons)}
+  {select("who", "Are you reaching out for yourself or someone else?", [("Yes", "Self"), ("No", "Someone Else")], hidden=True)}
+  <div class="field"><label for="{key}-more">Tell Us More<span class="req more-req" hidden> *</span></label><textarea id="{key}-more" name="more" rows="3" aria-required="false"></textarea></div>
+  {select("source", "How did you find us?", SOURCES)}
+  <div class="consent">
+    <input type="checkbox" id="{key}-consent" name="consent" autocomplete="off" required aria-required="true">
+    <label for="{key}-consent"><span class="req">*</span> By clicking here you consent to receive sms customer care-related or one-on-one communication messages from New Frontiers. Message frequency may vary. Standard Message and Data Rates may apply. Reply STOP to opt out. Reply Help for help. <a href="https://nfil.net/resources/privacy-policy/" target="_blank" rel="noopener">Privacy Policy and Terms.</a></label>
+  </div>
+  <p class="cerr" data-err="consent" role="alert" hidden>Please accept this consent.</p>
+  <label class="captcha"><input type="checkbox" name="captcha"><span>I’m not a robot</span><em>reCAPTCHA</em></label>
+  <p class="cerr" data-err="captcha" role="alert" hidden>Captcha validation failed. If you are not a robot then please try again.</p>
+  <button class="btn btn-primary btn-block" type="submit">{BTN}</button>
+  <p class="form-reassure">{REASSURE}</p>
+  <p class="cdone" role="status" hidden>Mock only: nothing was sent. On the live site this opens the booking calendar.</p>
+</form>"""
+
+
+CONTACT_FORM_JS = """<script>
+document.querySelectorAll('.cform').forEach(function(f){
+  var el=f.elements, who=f.querySelector('[data-row=who]'), star=f.querySelector('.more-req'),
+      cErr=f.querySelector('[data-err=consent]'), rErr=f.querySelector('[data-err=captcha]'), done=f.querySelector('.cdone');
+  function sync(){
+    var v=el.reason.value, other=v==='Other';
+    star.hidden=!other; el.more.setAttribute('aria-required',other?'true':'false');
+    who.hidden=v==='-None-';
+    if(who.hidden) el.who.selectedIndex=0;
+  }
+  el.reason.addEventListener('change',sync); sync();
+  el.consent.addEventListener('change',function(){if(el.consent.checked)cErr.hidden=true});
+  el.captcha.addEventListener('change',function(){if(el.captcha.checked)rErr.hidden=true});
+  function fail(msg,x){alert(msg);x.focus();return false}
+  f.addEventListener('submit',function(e){
+    e.preventDefault(); done.hidden=true;
+    var req=[['first','First Name'],['last','Last Name'],['email','Email'],['phone','Phone'],['reason','Coaching Needs'],['who','Are you reaching out for yourself or someone else'],['source','How did you find us']];
+    if(el.reason.value==='Other') req.push(['more','Tell Us More']);
+    for(var i=0;i<req.length;i++){
+      var x=el[req[i][0]];
+      if(!x.value.trim()) return fail(req[i][1]+' cannot be empty.',x);
+      if(x.nodeName==='SELECT'&&x.value==='-None-') return fail(req[i][1]+' cannot be none.',x);
+    }
+    var m=el.email.value, at=m.indexOf('@'), dot=m.lastIndexOf('.');
+    if(at<1||dot<at+2||dot+2>=m.length) return fail('Please enter a valid email address. ',el.email);
+    if(!el.consent.checked){cErr.hidden=false;el.consent.focus();return}
+    if(!el.captcha.checked){rErr.hidden=false;return}
+    var d=el.phone.value.replace(/\\D/g,'');
+    if(d.length===10) el.phone.value='+1'+d; else if(d.length>10) el.phone.value='+'+d;
+    done.hidden=false;
+  });
+});
+</script>"""
+
+PROOF_POINT = """<p class="proof-point"><b>2,750+</b><span>clients since 2012</span></p>"""
+
+WWH_STUDENT = WWH_ACADEMIC.replace('starting, planning, organizing and studying', 'executive function skills')
+
+_d_head, _d_rest = STU_D.split('<section class="band-sky form-sect lift" id="form-top">')
+STU_E = f"""
+  <section class="bg-glow hero hero-e">
+    <div class="wrap hero-grid" style="align-items:center">
+      <div>
+        <p class="eyebrow" style="color:var(--blue-deep)">Virtual · high school &amp; college</p>
+        <h1>Executive Function Coaching for Students</h1>
+        <p class="beat on-light">You don’t have to figure it out alone at your desk.</p>
+        <p class="beat-support on-light">One-on-one video sessions on this week’s real assignments: screens shared, the week planned, and the first step started together.</p>
+        <div class="cta-e">{cta()}{PROOF_POINT}</div>
+      </div>
+      <div class="hero-video">
+        <video src="media/virtual-session-v2.mp4" poster="media/virtual-session-v2-poster.jpg" autoplay muted loop playsinline aria-label="A student at home on a video coaching session, taking notes while her coach talks on screen"></video>
+      </div>
+    </div>
+    <div class="wrap wwh-e">{WWH_STUDENT}</div>
+  </section>
+
+  <section class="band-sky form-sect lift" id="form-top">""" + _d_rest.replace(form(), contact_form("top")).replace(form(dark=True), contact_form("bottom", dark=True)) + CONTACT_FORM_JS
+
+E_CSS = """
+.hero-e{padding-bottom:clamp(3rem,6vw,4.5rem)}
+.cta-e{display:flex;flex-wrap:wrap;align-items:flex-start;gap:14px 22px;margin-top:28px}
+.cta-e .cta-stack{margin-top:0}
+.proof-point{display:flex;flex-direction:column;gap:2px;padding:3px 0 3px 20px;border-left:1.5px solid var(--line-light);font-size:.95rem;line-height:1.3;color:var(--on-light-mute)}
+.proof-point b{font-family:var(--display);font-weight:600;font-size:1.3rem;color:var(--blue-deep)}
+.wwh-e{margin-top:clamp(36px,5vw,56px)}
+.wwh-e .wwh{margin:0;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;background:#fff;border:1.5px solid var(--line-light);border-radius:16px;box-shadow:0 24px 50px -36px rgba(21,26,33,.35)}
+.wwh-e .wwh li{grid-template-columns:1fr;align-content:start;gap:6px;padding:22px 26px}
+.wwh-e .wwh li+li{border-left:1.5px solid var(--line-light)}
+.wwh-e .wwh span{color:var(--on-light-mute)}
+@media(max-width:900px){
+  .wwh-e .wwh{grid-template-columns:minmax(0,1fr)}
+  .wwh-e .wwh li{padding:16px 20px}
+  .wwh-e .wwh li+li{border-left:0;border-top:1.5px solid var(--line-light)}
+}
+@media(max-width:520px){.proof-point{border-left:0;padding:0}}
+.cform [hidden]{display:none!important}
+.cform .req{color:#D93025}
+.cform.dark .req{color:#FF8A80}
+.cform.dark select option{color:var(--on-light)}
+.cform input[type=checkbox]{width:18px;height:18px;padding:0;margin:2px 0 0;flex:none;accent-color:var(--blue);cursor:pointer}
+.consent{display:flex;gap:10px;align-items:flex-start;margin:16px 0 0}
+.cform .consent label{font-size:.78rem;font-weight:400;line-height:1.45;margin:0}
+.consent a{color:var(--blue-deep);font-weight:600}
+.cform.dark .consent a{color:#8CC0F5}
+.cerr{color:#D93025;font-size:.8rem;margin-top:6px}
+.cform.dark .cerr{color:#FF8A80}
+.cform .captcha{display:flex;align-items:center;gap:12px;width:300px;max-width:100%;margin:16px 0 0;padding:18px 14px;background:#222;border:1px solid #555;border-radius:3px;color:#fff;font-size:.9rem;font-weight:400;cursor:pointer}
+.captcha input{margin:0!important}
+.captcha em{margin-left:auto;font-style:normal;font-size:.68rem;color:#BBB}
+.cform .btn-block{margin-top:16px}
+.cdone{margin-top:10px;font-size:.88rem;text-align:center;color:var(--blue-deep);font-weight:600}
+.cform.dark .cdone{color:#8CC0F5}
+"""
+
 VID_CSS = """
 .hero-grid.vid{grid-template-columns:minmax(0,.82fr) minmax(0,1.3fr);gap:clamp(28px,4vw,56px)}
 .hero-grid.vid h1{font-size:clamp(2rem,3.5vw,2.85rem);max-width:none}
@@ -887,6 +1037,7 @@ BODIES = {
     "student-b-skills.html": (HERO_SPLIT_CSS + FORM_BESIDE_CSS, STU_B),
     "student-c-process.html": (PHOTO_CSS + FORM_BESIDE_CSS, STU_C),
     "student-d-video.html": (HERO_SPLIT_CSS + FORM_BESIDE_CSS, STU_D),
+    "student-e-combined.html": (HERO_SPLIT_CSS + FORM_BESIDE_CSS + E_CSS, STU_E),
 }
 
 for fname, label, group in PAGES:
