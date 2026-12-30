@@ -1,0 +1,1500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Private coach page · close mock</title>
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --ink:#151A21;
+      --navy:#1E2731;
+      --navy-soft:#2A3541;
+      --blue:#3B8FEA;
+      --blue-deep:#175599;
+      --paper:#F6F7F9;
+      --paper-2:#FFFFFF;
+      --line-light:#DFE3E8;
+      --on-dark:#FFFFFF;
+      --on-dark-mute:#B7C0CB;
+      --on-light:#1B222B;
+      --on-light-mute:#5B6673;
+      --display:'Sora',system-ui,sans-serif;
+      --text:'Source Sans 3',system-ui,sans-serif;
+      --wrap:1120px;
+    }
+    *,*::before,*::after{box-sizing:border-box}
+    body{
+      margin:0;
+      background:var(--paper);
+      color:var(--on-light);
+      font-family:var(--text);
+      font-size:18px;
+      line-height:1.7;
+      -webkit-font-smoothing:antialiased;
+    }
+    img{max-width:100%;display:block}
+    a{color:inherit}
+    h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.12;letter-spacing:-.02em;margin:0}
+    h1{font-size:clamp(1.9rem,4vw,2.8rem)}
+    h2{font-size:clamp(1.4rem,2.6vw,2rem)}
+    h3{font-size:1.12rem}
+    p{margin:0}
+    button,input,select{font:inherit}
+    .wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
+    .mockbar{
+      background:var(--ink);color:var(--on-dark);
+      font-size:.86rem;padding:10px 28px;
+      display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;
+    }
+    .mockbar strong{font-family:var(--display);font-weight:500}
+    .mockbar .tools{display:flex;flex-wrap:wrap;gap:8px}
+    .chip{
+      border:1px solid rgba(255,255,255,.18);background:transparent;color:#fff;
+      border-radius:999px;padding:5px 12px;cursor:pointer;font-size:.82rem;font-weight:600;
+    }
+    .chip.on{background:var(--blue);color:#0A1B2D;border-color:var(--blue)}
+    .site-header{background:#fff;border-bottom:1px solid var(--line-light)}
+    .site-header .inner{
+      max-width:var(--wrap);margin:0 auto;padding:14px 28px;
+      display:flex;align-items:center;justify-content:space-between;gap:16px;
+    }
+    .site-header .logo{height:40px;width:auto}
+    .site-header .meta{display:flex;flex-wrap:wrap;gap:14px 22px;font-size:.92rem;color:var(--on-light-mute);font-weight:600}
+    .site-header a{text-decoration:none;color:var(--blue-deep)}
+    .progress{
+      margin:24px 0 8px;padding:16px 18px 14px;background:#fff;
+      border:1.5px solid var(--line-light);border-radius:14px;
+    }
+    .progress-kicker{
+      margin:0 0 10px;font-size:.86rem;font-weight:700;color:var(--blue-deep);
+    }
+    .progress-bar{
+      height:8px;border-radius:999px;background:var(--paper);overflow:hidden;margin-bottom:14px;
+    }
+    .progress-bar span{display:block;height:100%;background:var(--blue);border-radius:999px}
+    .steps{
+      display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin:0;padding:0;list-style:none;
+    }
+    .steps li{position:relative;text-align:center}
+    .steps li:not(:last-child)::after{
+      content:"";position:absolute;top:17px;left:calc(50% + 20px);right:calc(-50% + 20px);
+      height:2px;background:var(--line-light);
+    }
+    .steps li.done:not(:last-child)::after{background:var(--blue)}
+    .step{
+      display:inline-flex;flex-direction:column;align-items:center;gap:6px;
+      border:0;background:transparent;padding:0;min-width:44px;min-height:44px;
+      color:var(--on-light-mute);font-weight:600;cursor:default;
+    }
+    .step-num{
+      width:34px;height:34px;border-radius:50%;border:2px solid var(--line-light);
+      background:#fff;display:flex;align-items:center;justify-content:center;
+      font-family:var(--display);font-size:.82rem;font-weight:600;color:var(--on-light-mute);
+    }
+    .step-label{font-size:.82rem;line-height:1.2}
+    .step.done{cursor:pointer;color:var(--blue-deep)}
+    .step.done .step-num{background:var(--blue);border-color:var(--blue-deep);color:#0A1B2D}
+    .step.on{color:var(--navy)}
+    .step.on .step-num{background:#E6F0FC;border-color:var(--blue);color:var(--blue-deep)}
+    .step.done:hover .step-label{text-decoration:underline}
+    .step:focus-visible{outline:3px solid var(--blue-deep);outline-offset:3px;border-radius:8px}
+    .hero{padding:28px 0 18px}
+    .eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--blue-deep);margin-bottom:12px}
+    .lead{margin-top:12px;color:var(--on-light-mute);max-width:58ch}
+    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+    .card{
+      position:relative;overflow:hidden;
+      background:#fff;border:1.5px solid var(--line-light);border-radius:14px;padding:20px;
+      display:flex;flex-direction:column;gap:12px;
+    }
+    .card.pick{border-color:var(--blue);box-shadow:none}
+    .card.best{
+      border-color:#B9D3F2;
+      background:linear-gradient(180deg, #F3F8FE 0%, #FFFFFF 92px);
+    }
+    .best-ribbon{
+      position:absolute;top:0;right:0;width:118px;height:118px;
+      overflow:hidden;pointer-events:none;
+    }
+    .best-ribbon span{
+      position:absolute;top:24px;right:-34px;width:150px;
+      transform:rotate(45deg);
+      background:var(--blue-deep);color:#fff;
+      text-align:center;
+      font-family:var(--display);font-size:.72rem;font-weight:600;
+      letter-spacing:.04em;line-height:1;
+      padding:7px 0 7px;
+      box-shadow:0 2px 6px rgba(23,85,153,.22);
+    }
+    .best-ribbon svg{
+      width:11px;height:11px;margin-right:4px;vertical-align:-1px;
+      fill:currentColor;
+    }
+    .who{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
+    .avatar{
+      width:148px;height:148px;border-radius:50%;object-fit:cover;object-position:center 18%;
+      background:var(--navy);color:#fff;
+      display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:600;
+      font-size:2.4rem;
+    }
+    .photo-btn{
+      position:relative;border:0;padding:0;background:transparent;cursor:pointer;border-radius:50%;
+    }
+    .photo-btn .play{
+      position:absolute;right:6px;bottom:6px;width:38px;height:38px;border-radius:50%;
+      background:var(--blue);color:#0A1B2D;display:flex;align-items:center;justify-content:center;
+      font-size:14px;font-weight:700;box-shadow:0 4px 12px rgba(21,26,33,.25);
+    }
+    .video-modal{
+      position:fixed;inset:0;background:rgba(21,26,33,.72);display:flex;align-items:center;justify-content:center;
+      padding:24px;z-index:40;
+    }
+    .video-card{
+      width:min(920px,100%);background:#151A21;border-radius:16px;overflow:hidden;
+      box-shadow:0 24px 60px rgba(0,0,0,.35);
+    }
+    .video-card header{
+      display:flex;justify-content:space-between;align-items:center;gap:12px;
+      padding:14px 16px;color:#fff;
+    }
+    .video-card header strong{font-family:var(--display);font-weight:500}
+    .video-card header span{color:var(--on-dark-mute);font-size:.88rem}
+    .video-card video{width:100%;display:block;background:#000;aspect-ratio:16/9}
+    .video-missing{
+      padding:48px 28px;color:#fff;font-size:1.05rem;line-height:1.5;text-align:center;
+    }
+    .video-close{
+      border:1px solid rgba(255,255,255,.18);background:transparent;color:#fff;
+      border-radius:999px;padding:6px 12px;cursor:pointer;font-weight:600;
+    }
+    .role{font-size:.9rem;color:var(--on-light-mute)}
+    .bio{font-size:.98rem;color:var(--on-light);flex:1}
+    .tags{display:flex;flex-wrap:wrap;gap:6px}
+    .tag{
+      display:inline-block;background:#E6F0FC;color:var(--blue-deep);
+      border-radius:999px;padding:4px 10px;font-size:.78rem;font-weight:600;line-height:1.3;
+    }
+    .bio-link{font-size:.88rem;font-weight:600;color:var(--blue-deep);text-decoration:underline}
+    .rate{font-family:var(--display);font-weight:600;color:var(--blue-deep)}
+    .btn{
+      display:inline-block;font-family:var(--text);font-weight:600;text-decoration:none;
+      border:0;cursor:pointer;border-radius:6px;background:var(--blue);color:#0A1B2D;
+      padding:12px 18px;font-size:1rem;text-align:center;
+    }
+    .btn:hover{background:#63A7EF}
+    .btn.ghost{background:#fff;border:1.5px solid var(--line-light);color:var(--on-light)}
+    .btn.block{width:100%}
+    .more{margin:18px 0 48px;text-align:center}
+    .hidden{display:none !important}
+    .layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr);gap:22px;margin:24px 0 56px}
+    .panel{background:#fff;border:1.5px solid var(--line-light);border-radius:14px;padding:22px}
+    .weeknav{
+      display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:2px;
+    }
+    .weeknav button{
+      border:0;background:transparent;color:var(--blue-deep);
+      padding:8px 0;cursor:pointer;font-weight:600;font-size:.92rem;white-space:nowrap;
+    }
+    .weeknav button:hover{color:var(--navy)}
+    .weeknav button:disabled{cursor:default;color:var(--on-light-mute)}
+    .weeknav strong{font-family:var(--display);font-size:1.18rem;letter-spacing:-.02em}
+    .tznote{
+      margin:8px auto 0;width:fit-content;padding:4px 10px;border-radius:999px;
+      background:var(--paper);color:var(--on-light-mute);font-size:.86rem;font-weight:600;
+    }
+    .days{
+      display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;
+      margin-top:18px;padding:6px;background:var(--paper);border-radius:16px;
+    }
+    .day{
+      border:2px solid transparent;border-radius:12px;padding:8px 4px 8px;background:transparent;
+      cursor:pointer;text-align:center;color:var(--on-light);min-height:72px;
+    }
+    .day:hover:not(.empty):not(.on){background:#fff;border-color:#C9DDF6}
+    .day.on{background:#E6F0FC;border-color:var(--blue);color:var(--blue-deep)}
+    .day.empty{cursor:default;color:var(--on-light-mute)}
+    .day b{
+      display:block;font-family:var(--display);font-size:.72rem;font-weight:600;
+      letter-spacing:.06em;text-transform:uppercase;color:var(--on-light-mute);
+    }
+    .day .num{display:block;margin-top:2px;font-family:var(--display);font-size:1.18rem;font-weight:600;line-height:1.1}
+    .day .count{display:block;margin-top:3px;font-size:.74rem;font-weight:600;color:var(--blue-deep)}
+    .day.on b,.day.on .num,.day.on .count{color:var(--blue-deep)}
+    .day.empty .count{color:var(--on-light-mute);font-weight:600}
+    .day:focus-visible,.slot:focus-visible,.weeknav button:focus-visible{
+      outline:3px solid var(--blue-deep);outline-offset:2px;
+    }
+    .slot-head{
+      margin-top:20px;font-family:var(--display);font-size:1.02rem;font-weight:600;letter-spacing:-.02em;
+    }
+    .slot-head span{display:block;margin-top:2px;font-family:var(--text);font-size:.9rem;font-weight:600;color:var(--on-light-mute);letter-spacing:0}
+    .slot-group{margin-top:14px}
+    .slot-group h4{
+      margin:0 0 8px;font-family:var(--text);font-size:.78rem;font-weight:700;
+      letter-spacing:.08em;text-transform:uppercase;color:var(--on-light-mute);
+    }
+    .slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:0}
+    .slot-status{margin-top:16px;color:var(--on-light-mute);font-size:.95rem}
+    .slot{
+      border:2px solid transparent;background:var(--paper);border-radius:10px;padding:10px 8px;
+      cursor:pointer;font-family:var(--display);font-weight:600;font-size:.95rem;color:var(--on-light);
+      min-height:44px;
+    }
+    .slot:hover{background:#E6F0FC;border-color:#C9DDF6}
+    .slot.on{background:var(--blue);border-color:var(--blue-deep);color:#0A1B2D}
+    .plans{display:grid;gap:12px;margin-top:4px}
+    .plan{
+      border:2px solid var(--line-light);border-radius:14px;padding:16px 18px;cursor:pointer;
+      background:#fff;text-align:left;min-height:44px;
+    }
+    .plan:hover{border-color:#C9DDF6;background:#F8FBFE}
+    .plan.on{border-color:var(--blue);background:#E6F0FC}
+    .plan:focus-visible{outline:3px solid var(--blue-deep);outline-offset:3px}
+    .plan-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+    .plan b{display:block;font-family:var(--display);font-size:1.12rem}
+    .plan-flag{
+      font-size:.78rem;font-weight:700;color:var(--blue-deep);background:#fff;
+      border:1.5px solid var(--blue);border-radius:999px;padding:2px 8px;
+    }
+    .plan-what{display:block;margin-top:6px;color:var(--on-light);font-size:1rem}
+    .plan-price{display:block;margin-top:10px;font-family:var(--display);font-weight:600;font-size:1.2rem;color:var(--navy)}
+    .plan-note{display:block;margin-top:2px;color:var(--on-light-mute);font-size:.92rem}
+    .plans-heading{margin:0 0 14px}
+    .summary h3{margin-bottom:8px}
+    .summary-note{margin-top:12px;color:var(--on-light-mute);font-size:.92rem;line-height:1.45}
+    .summary div{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:8px 0;border-bottom:1px solid var(--line-light)}
+    .summary div:last-of-type{border-bottom:0;font-weight:700}
+    .summary .session-when{display:flex;flex-direction:column;align-items:flex-end;text-align:right;line-height:1.35;font-weight:600}
+    .note{margin-top:14px;color:var(--on-light-mute);font-size:.92rem}
+    .panel h3.center{text-align:center;margin-bottom:20px}
+    .pick-panel{display:flex;flex-direction:column;gap:16px}
+    .pick-coach{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
+    .pick-photo{
+      width:132px;height:132px;border-radius:50%;object-fit:cover;object-position:center 18%;
+      background:var(--navy);
+    }
+    .pick-coach h3{font-size:1.45rem}
+    .pick-details{display:grid;gap:8px}
+    .pick-row{
+      display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+      padding:12px 14px;border:1.5px solid var(--line-light);border-radius:10px;background:var(--paper);
+    }
+    .pick-row span{color:var(--on-light-mute);font-size:.88rem;font-weight:600}
+    .pick-row strong{font-family:var(--display);font-size:1.02rem;text-align:right}
+    .pick-row.ready{border-color:var(--blue);background:#E6F0FC}
+    .pick-row.ready strong{color:var(--blue-deep)}
+    .btn:disabled{opacity:.45;cursor:default}
+    .btn:disabled:hover{background:var(--blue)}
+    .stripe-shell{
+      margin:18px 0 56px;background:#fff;border:1px solid #e6ebf1;border-radius:12px;overflow:hidden;
+      display:grid;grid-template-columns:minmax(280px,.92fr) minmax(320px,1.08fr);
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+      color:#1a1f36;box-shadow:0 8px 24px rgba(26,31,54,.06);
+    }
+    .stripe-summary{background:#f6f9fc;padding:36px 32px;border-right:1px solid #e6ebf1}
+    .stripe-back{border:0;background:transparent;color:#697386;padding:0;cursor:pointer;font-size:14px;margin-bottom:22px}
+    .stripe-merchant{display:flex;align-items:center;gap:10px;margin-bottom:28px}
+    .stripe-merchant img{height:28px;width:auto}
+    .stripe-merchant span{font-size:15px;font-weight:600;color:#1a1f36}
+    .stripe-amount{font-size:36px;font-weight:600;letter-spacing:-.03em;line-height:1.1}
+    .stripe-amount small{display:block;margin-top:6px;font-size:14px;font-weight:500;color:#697386}
+    .stripe-product{margin-top:28px;padding-top:20px;border-top:1px solid #e6ebf1}
+    .stripe-product b{display:block;font-size:15px}
+    .stripe-product span,.stripe-meta{display:block;margin-top:4px;color:#697386;font-size:14px;line-height:1.45}
+    .stripe-line{display:flex;justify-content:space-between;gap:12px;margin-top:22px;font-size:14px}
+    .stripe-line.discount{margin-top:10px;color:#0e6245}
+    .stripe-line.total{padding-top:14px;border-top:1px solid #e6ebf1;font-weight:600;font-size:15px}
+    .stripe-coupon{margin-top:22px}
+    .stripe-coupon label{display:block;font-size:13px;font-weight:500;color:#1a1f36;margin-bottom:6px}
+    .stripe-coupon-row{display:flex;gap:8px}
+    .stripe-coupon-row input{
+      flex:1;min-width:0;height:44px;border:1px solid #e6ebf1;border-radius:6px;padding:0 12px;
+      background:#fff;color:#1a1f36;font-size:15px;outline:none;text-transform:uppercase;
+    }
+    .stripe-coupon-row input:focus{border-color:#0570de;box-shadow:0 0 0 3px rgba(5,112,222,.18)}
+    .stripe-coupon-apply,.stripe-coupon-remove{
+      height:44px;border:1px solid #e6ebf1;border-radius:6px;background:#fff;color:#1a1f36;
+      padding:0 12px;font-size:14px;font-weight:600;cursor:pointer;
+    }
+    .stripe-coupon-apply:hover,.stripe-coupon-remove:hover{background:#f6f9fc}
+    .stripe-coupon-msg{margin-top:6px;font-size:13px;line-height:1.4;color:#697386}
+    .stripe-coupon-msg.ok{color:#0e6245}
+    .stripe-coupon-msg.err{color:#c23b3b}
+    .stripe-coupon-hint{margin-top:6px;font-size:12px;line-height:1.4;color:#8792a2}
+    .stripe-pay{padding:36px 32px}
+    .stripe-pay h2{font-family:inherit;font-size:16px;font-weight:600;margin:0 0 16px;letter-spacing:0}
+    .stripe-field{margin-bottom:14px}
+    .stripe-field label{display:block;font-size:13px;font-weight:500;color:#1a1f36;margin-bottom:6px}
+    .stripe-field input,.stripe-field select{
+      width:100%;height:44px;border:1px solid #e6ebf1;border-radius:6px;padding:0 12px;
+      background:#fff;color:#1a1f36;font-size:15px;outline:none;
+    }
+    .stripe-field input:focus,.stripe-field select:focus{border-color:#0570de;box-shadow:0 0 0 3px rgba(5,112,222,.18)}
+    .stripe-cardbox{border:1px solid #e6ebf1;border-radius:6px;overflow:hidden}
+    .stripe-cardbox input{border:0;border-radius:0;height:44px}
+    .stripe-cardbox .row{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #e6ebf1}
+    .stripe-cardbox .row input+input{border-left:1px solid #e6ebf1}
+    .stripe-paybtn{
+      width:100%;height:46px;margin-top:8px;border:0;border-radius:6px;background:#0570de;color:#fff;
+      font-size:16px;font-weight:600;cursor:pointer;
+    }
+    .stripe-paybtn:hover{background:#005fc4}
+    .stripe-foot{margin-top:16px;text-align:center;color:#8792a2;font-size:12px}
+    .stripe-foot strong{color:#635bff;font-weight:700}
+    .stripe-note{margin-top:10px;color:#8792a2;font-size:12px;text-align:center}
+    .ok{
+      margin:28px 0 64px;background:#fff;border:1.5px solid var(--line-light);border-radius:16px;padding:32px 28px 28px;
+    }
+    .done-head{text-align:center;max-width:640px;margin:0 auto 28px}
+    .done-head .lead{margin-left:auto;margin-right:auto}
+    .ok-mark{
+      width:56px;height:56px;border-radius:50%;background:#E6F0FC;color:var(--blue-deep);
+      display:flex;align-items:center;justify-content:center;margin:0 auto 14px;
+    }
+    .ok-mark svg{width:28px;height:28px}
+    .ok-mark path{fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+    .ok h2{margin-bottom:10px}
+    .ok h2:focus{outline:none}
+    .ok h2:focus-visible{outline:3px solid var(--blue-deep);outline-offset:4px;border-radius:6px}
+    .booking{
+      border:1.5px solid var(--line-light);border-radius:16px;overflow:hidden;background:#fff;
+    }
+    .ok-coach{
+      display:flex;align-items:center;gap:16px;padding:20px 22px;
+      background:#F3F8FE;border-bottom:1px solid #D7E6F7;
+    }
+    .ok-coach img{
+      width:72px;height:72px;border-radius:50%;object-fit:cover;object-position:center 18%;background:var(--navy);
+      border:3px solid #fff;
+    }
+    .ok-coach .coach-label{display:block;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--blue-deep)}
+    .ok-coach strong{display:block;margin-top:2px;font-family:var(--display);font-size:1.35rem}
+    .ok-coach .role{display:block;margin-top:2px;color:var(--on-light-mute);font-size:.92rem}
+    .ok-facts{display:grid;grid-template-columns:1.4fr .8fr;margin:0}
+    .ok-fact{padding:18px 22px}
+    .ok-fact + .ok-fact{border-left:1px solid var(--line-light)}
+    .ok-fact.plan{grid-column:1 / -1;border-left:0;border-top:1px solid var(--line-light);display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .ok-fact > span,.plan-main > span{display:block;color:var(--on-light-mute);font-size:.82rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+    .ok-when span{display:block;color:inherit;font-size:inherit;font-weight:inherit;letter-spacing:normal;text-transform:none}
+    .ok-fact strong{display:block;margin-top:6px;font-family:var(--display);font-size:1.12rem;line-height:1.35}
+    .ok-when{display:flex;flex-direction:column;gap:2px}
+    .plan-main{min-width:0}
+    .plan-pay{display:flex;align-items:center;gap:12px;flex-shrink:0}
+    .plan-amount{font-family:var(--display);font-weight:600;font-size:1.12rem;color:var(--navy)}
+    .ok-fact .paid-badge{
+      display:inline-flex;align-items:center;gap:5px;
+      background:#E5F6EE;color:#0B6B43;border:1px solid #B7E2CC;
+      border-radius:999px;padding:5px 10px;
+      font-size:.76rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+    }
+    .plan-main .coupon-note{display:block;margin-top:4px;color:var(--on-light-mute);font-size:.88rem;font-weight:600;letter-spacing:0;text-transform:none}
+    .ok-next{margin-top:24px}
+    .ok-next h3{margin-bottom:10px}
+    .ok-next ol{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+    .ok-next li{
+      display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;
+      padding:12px 14px;border-radius:12px;background:var(--paper);
+    }
+    .ok-next b{
+      width:28px;height:28px;border-radius:50%;background:#E6F0FC;color:var(--blue-deep);
+      display:flex;align-items:center;justify-content:center;font-size:.82rem;
+    }
+    .ok-help{margin-top:18px;color:var(--on-light-mute);font-size:.95rem}
+    .ok-help a{color:var(--blue-deep);font-weight:600}
+    .ok-restart{margin-top:22px}
+    .ok{position:relative;overflow:hidden;min-height:420px}
+    .splash{
+      position:absolute;inset:0;z-index:2;
+      display:flex;flex-direction:column;align-items:center;justify-content:center;
+      text-align:center;padding:36px 24px;
+      background:
+        radial-gradient(circle at 50% 38%, #ffffff 0%, #f3f8fe 48%, #e6f0fc 100%);
+      transition:opacity .7s ease, transform .7s ease, visibility .7s ease;
+    }
+    .splash.leave{opacity:0;transform:scale(1.03);visibility:hidden;pointer-events:none}
+    .splash-glow{
+      position:absolute;width:280px;height:280px;border-radius:50%;
+      background:radial-gradient(circle, rgba(59,143,234,.28), rgba(59,143,234,0) 70%);
+      animation:glow 2.8s ease-out both;
+    }
+    .splash-mark{
+      position:relative;width:132px;height:132px;
+      display:flex;align-items:center;justify-content:center;
+    }
+    .splash-ring{
+      position:absolute;inset:0;border-radius:50%;
+      border:2px solid rgba(59,143,234,.35);
+      animation:ring 1.8s ease-out both;
+    }
+    .splash-glow{
+      position:absolute;width:240px;height:240px;
+    }
+    .splash-check{
+      position:relative;width:92px;height:92px;border-radius:50%;
+      background:var(--blue);color:#0A1B2D;
+      display:flex;align-items:center;justify-content:center;
+      box-shadow:0 12px 32px rgba(23,85,153,.18);
+      animation:pop .7s cubic-bezier(.2,.9,.3,1.25) both;
+    }
+    .splash-check svg{width:46px;height:46px}
+    .splash-check path{
+      fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;
+      stroke-dasharray:48;stroke-dashoffset:48;
+      animation:draw .55s .35s ease forwards;
+    }
+    .splash h2{
+      position:relative;margin-top:28px;font-size:clamp(2rem,5vw,3.1rem);
+      animation:rise .7s .55s ease both;
+    }
+    .splash p{
+      position:relative;margin-top:12px;max-width:34ch;color:var(--on-light-mute);font-size:1.08rem;
+      animation:rise .7s .8s ease both;
+    }
+    .splash-dots{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+    .splash-dots i{
+      position:absolute;width:8px;height:8px;border-radius:50%;background:#3B8FEA;opacity:0;
+      animation:drift 2.4s ease-out both;
+    }
+    .splash-dots i:nth-child(1){left:18%;top:28%;animation-delay:.2s}
+    .splash-dots i:nth-child(2){left:78%;top:24%;animation-delay:.35s;background:#175599}
+    .splash-dots i:nth-child(3){left:24%;top:70%;animation-delay:.5s;width:6px;height:6px}
+    .splash-dots i:nth-child(4){left:74%;top:68%;animation-delay:.45s;width:10px;height:10px;background:#8fc0f3}
+    .splash-dots i:nth-child(5){left:50%;top:16%;animation-delay:.3s;width:6px;height:6px}
+    .splash-skip{
+      position:absolute;right:18px;bottom:16px;border:0;background:transparent;
+      color:var(--blue-deep);font-weight:600;cursor:pointer;padding:8px 10px;border-radius:8px;
+    }
+    .splash-skip:focus-visible{outline:3px solid var(--blue-deep);outline-offset:2px}
+    .done-body{opacity:0;transform:translateY(12px)}
+    .done-body.show{animation:rise .8s ease forwards}
+    .booking,.ok-next{opacity:0}
+    .done-body.show .booking{animation:rise .6s .15s ease forwards}
+    .done-body.show .ok-next{animation:rise .6s .4s ease forwards}
+    @keyframes pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+    @keyframes draw{to{stroke-dashoffset:0}}
+    @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+    @keyframes glow{from{transform:scale(.4);opacity:0}50%{opacity:1}to{transform:scale(1.25);opacity:.7}}
+    @keyframes ring{from{transform:scale(.7);opacity:0}40%{opacity:1}to{transform:scale(1.18);opacity:0}}
+    @keyframes drift{from{opacity:0;transform:translateY(18px) scale(.6)}40%{opacity:.75}to{opacity:0;transform:translateY(-36px) scale(1)}}
+    @media (prefers-reduced-motion: reduce){
+      .splash,.splash-glow,.splash-ring,.splash-check,.splash-check path,.splash h2,.splash p,.splash-dots i,
+      .done-body,.booking,.ok-next{
+        animation:none !important;transition:none !important;
+      }
+      .splash-check path{stroke-dashoffset:0}
+      .done-body,.booking,.ok-next{opacity:1;transform:none}
+      .splash-dots{display:none}
+    }
+    @media (max-width:900px){
+      .grid,.layout,.stripe-shell{grid-template-columns:1fr}
+      .stripe-summary{border-right:0;border-bottom:1px solid #e6ebf1}
+      .ok{padding:24px 18px}
+      .ok-facts{grid-template-columns:1fr}
+      .ok-fact + .ok-fact{border-left:0;border-top:1px solid var(--line-light)}
+      .ok-fact.plan{flex-direction:column;align-items:flex-start}
+      .ok-coach{padding:16px}
+      .weeknav{flex-wrap:wrap;justify-content:center}
+      .weeknav strong{order:-1;width:100%;text-align:center;margin-bottom:4px}
+      .days{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:6px}
+      .day{padding:10px 4px;min-height:76px}
+      .day .num{font-size:1.12rem}
+      .slots{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .progress{padding:14px 12px 12px}
+      .step-label{font-size:.74rem}
+      .steps li:not(:last-child)::after{left:calc(50% + 16px);right:calc(-50% + 16px);top:16px}
+      .step-num{width:32px;height:32px}
+    }
+  </style>
+</head>
+<body>
+  <div class="mockbar">
+    <strong>Design mock · private coach page · sample times and rates</strong>
+    <a href="./best-pick-options.html" style="color:#fff;font-weight:600">Best pick options</a>
+    <div class="tools">
+      <button class="chip on" data-price="plan" type="button">Plan pricing</button>
+      <button class="chip" data-price="coach" type="button">Coach pricing</button>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="inner">
+      <img class="logo" src="https://nfil.net/wp-content/uploads/2026/09/horizontal-logo-1.png" alt="New Frontiers">
+      <div class="meta">
+        <a href="tel:6465580085">646-558-0085</a>
+        <span>Private link</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <nav class="progress" aria-label="Booking progress">
+      <p class="progress-kicker" id="progressKicker">Step 1 of 5</p>
+      <div class="progress-bar" aria-hidden="true"><span id="progressFill"></span></div>
+      <ol class="steps" id="steps"></ol>
+    </nav>
+
+    <section id="screen-coaches">
+      <div class="hero">
+        <p class="eyebrow">Your coach shortlist</p>
+        <h1 id="coachTitle">Pablo, these coaches were selected for you.</h1>
+        <p class="lead">Open a bio, then pick the coach you want to meet. This page is private to your match. It is not a public coach directory.</p>
+      </div>
+      <div class="grid" id="coachGrid"></div>
+      <div class="more">
+        <button class="btn ghost" id="showMore" type="button">Show more coaches</button>
+      </div>
+    </section>
+
+    <div class="video-modal hidden" id="videoModal" role="dialog" aria-modal="true" aria-labelledby="videoTitle">
+      <div class="video-card">
+        <header>
+          <div>
+            <strong id="videoTitle">Lee</strong>
+            <div><span id="videoNote">20-second intro</span></div>
+          </div>
+          <button class="video-close" id="closeVideo" type="button">Close</button>
+        </header>
+        <video id="coachVideo" controls playsinline></video>
+        <div class="video-missing hidden" id="videoMissing">
+          This needs a real 20-second clip of the coach talking about themselves and how they work.
+        </div>
+      </div>
+    </div>
+
+    <section id="screen-time" class="hidden">
+      <div class="hero">
+        <p class="eyebrow">Pick a time</p>
+        <h1 id="timeTitle">Choose your first session.</h1>
+        <p class="lead">Pick a day and a time that works for you. The session is held only after payment.</p>
+      </div>
+      <div class="layout">
+        <div class="panel">
+          <h3 class="center" id="availTitle">Available times to work with your coach</h3>
+          <div class="weeknav">
+            <button id="prevWeek" type="button">Previous week</button>
+            <strong id="weekLabel">This week</strong>
+            <button id="nextWeek" type="button">Next week</button>
+          </div>
+          <p class="tznote" id="tzNote"></p>
+          <div class="days" id="days" role="group" aria-label="Choose a day"></div>
+          <p class="slot-head hidden" id="slotHead"></p>
+          <div id="slots" role="group" aria-label="Choose a time"></div>
+          <p class="slot-status" id="slotStatus"></p>
+        </div>
+        <aside class="panel pick-panel">
+          <p class="eyebrow">Your first session</p>
+          <div class="pick-coach">
+            <img class="pick-photo" id="pickPhoto" alt="">
+            <div>
+              <h3 id="pickName">Your coach</h3>
+              <p class="role" id="pickRole"></p>
+            </div>
+          </div>
+          <div class="pick-details">
+            <div class="pick-row" id="pickDayRow"><span>Day</span><strong id="pickDay">Choose a day</strong></div>
+            <div class="pick-row" id="pickTimeRow"><span>Time</span><strong id="pickTime">Choose a time</strong></div>
+            <div class="pick-row"><span>Length</span><strong>60 minutes</strong></div>
+            <div class="pick-row"><span>Timezone</span><strong id="pickTz"></strong></div>
+          </div>
+          <button class="btn block" id="toOffer" type="button" disabled>Continue</button>
+        </aside>
+      </div>
+    </section>
+
+    <section id="screen-offer" class="hidden">
+      <div class="hero">
+        <p class="eyebrow">Choose how you want to start</p>
+        <h1 id="offerTitle">Choose how you want to start.</h1>
+        <p class="lead" id="offerLead">Your coach and time stay selected while you choose. Nothing is charged on this screen.</p>
+      </div>
+      <div class="layout">
+        <div class="panel">
+          <h3 class="plans-heading" id="offerHold">Available Plans</h3>
+          <div class="plans" id="plans" role="radiogroup" aria-labelledby="offerHold"></div>
+        </div>
+        <aside class="panel summary" id="offerSummary"></aside>
+      </div>
+    </section>
+
+    <section id="screen-pay" class="hidden">
+      <div class="stripe-shell">
+        <aside class="stripe-summary">
+          <button class="stripe-back" id="backToOffer" type="button">← New Frontiers</button>
+          <div class="stripe-merchant">
+            <img src="https://nfil.net/wp-content/uploads/2026/09/horizontal-logo-1.png" alt="">
+            <span>New Frontiers</span>
+          </div>
+          <div class="stripe-amount" id="stripeAmount">$2,500.00</div>
+          <div class="stripe-product">
+            <b id="stripeProduct">Usage based subscription</b>
+            <span id="stripeProductDetail">5 hours of coaching</span>
+            <span class="stripe-meta" id="stripeSession">First session with Lee</span>
+          </div>
+          <div class="stripe-line"><span>Subtotal</span><span id="stripeSubtotal">$2,500.00</span></div>
+          <div class="stripe-line discount hidden" id="stripeDiscountRow">
+            <span id="stripeDiscountLabel">Coupon</span>
+            <span id="stripeDiscount">−$0.00</span>
+          </div>
+          <div class="stripe-line total"><span>Total due today</span><span id="stripeTotal">$2,500.00</span></div>
+          <div class="stripe-coupon">
+            <label for="couponCode">Coupon code</label>
+            <div class="stripe-coupon-row">
+              <input id="couponCode" type="text" autocomplete="off" spellcheck="false" placeholder="Optional">
+              <button class="stripe-coupon-apply" id="applyCoupon" type="button">Apply</button>
+              <button class="stripe-coupon-remove hidden" id="removeCoupon" type="button">Remove</button>
+            </div>
+            <p class="stripe-coupon-msg" id="couponMsg" role="status" aria-live="polite"></p>
+            <p class="stripe-coupon-hint">Mock codes: START10 for 10% off, or NF200 for $200 off.</p>
+          </div>
+        </aside>
+        <form class="stripe-pay" id="stripeForm">
+          <h2>Pay with card</h2>
+          <div class="stripe-field">
+            <label for="stripeEmail">Email</label>
+            <input id="stripeEmail" type="email" value="client@example.com" autocomplete="email">
+          </div>
+          <div class="stripe-field">
+            <label for="stripeCard">Card information</label>
+            <div class="stripe-cardbox">
+              <input id="stripeCard" inputmode="numeric" value="ACCT-000015" autocomplete="cc-number" aria-label="Card number">
+              <div class="row">
+                <input id="stripeExp" value="12 / 34" autocomplete="cc-exp" aria-label="Expiration">
+                <input id="stripeCvc" value="123" autocomplete="cc-csc" aria-label="CVC">
+              </div>
+            </div>
+          </div>
+          <div class="stripe-field">
+            <label for="stripeName">Name on card</label>
+            <input id="stripeName" value="Alex Client" autocomplete="cc-name">
+          </div>
+          <div class="stripe-field">
+            <label for="stripeCountry">Country or region</label>
+            <select id="stripeCountry">
+              <option>United States</option>
+              <option>Argentina</option>
+              <option>Canada</option>
+              <option>United Kingdom</option>
+            </select>
+          </div>
+          <button class="stripe-paybtn" id="payNow" type="submit">Pay $2,500.00</button>
+          <p class="stripe-note">Mock Stripe Checkout. No card is charged. The coach calendar stays unchanged until payment succeeds.</p>
+          <p class="stripe-foot">Powered by <strong>stripe</strong></p>
+        </form>
+      </div>
+    </section>
+
+    <section id="screen-done" class="hidden">
+      <div class="ok">
+        <div class="splash" id="splash" role="status" aria-live="polite">
+          <div class="splash-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="splash-mark" aria-hidden="true">
+            <div class="splash-glow"></div>
+            <div class="splash-ring"></div>
+            <div class="splash-check">
+              <svg viewBox="0 0 48 48"><path d="M13 25.5 L20.5 33 L35 16.5"></path></svg>
+            </div>
+          </div>
+          <h2 id="splashTitle">You're all set.</h2>
+          <p>Your first session is confirmed.</p>
+          <button class="splash-skip" id="splashSkip" type="button">See details</button>
+        </div>
+        <div class="done-body" id="doneBody">
+        <div class="done-head">
+          <div class="ok-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><path d="M13 25.5 L20.5 33 L35 16.5"></path></svg>
+          </div>
+          <p class="eyebrow">Confirmed</p>
+          <h2 id="doneTitle" tabindex="-1">Your first session is confirmed.</h2>
+          <p class="lead" id="doneLead">You chose a coach, a time, and a way to start. This was the hard part, and you did it.</p>
+        </div>
+        <div class="booking">
+          <div class="ok-coach">
+            <img id="donePhoto" alt="">
+            <div>
+              <span class="coach-label">Your coach</span>
+              <strong id="doneCoach">Your coach</strong>
+              <span class="role" id="doneRole"></span>
+            </div>
+          </div>
+          <div class="ok-facts" id="doneFacts"></div>
+        </div>
+        <div class="ok-next">
+          <h3>What happens next</h3>
+          <ol>
+            <li><b aria-hidden="true">1</b><span id="doneEmail">A confirmation email is on its way, with the date, time, and session details.</span></li>
+            <li><b aria-hidden="true">2</b><span id="doneMeet">Your coach will meet you at the time above. You do not need to prepare anything special.</span></li>
+          </ol>
+        </div>
+        <p class="ok-help">If anything feels unclear, call <a href="tel:6465580085">646-558-0085</a>. We can help.</p>
+        <p class="ok-restart"><button class="btn ghost" id="restart" type="button">Start over</button></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const coaches = [
+      {
+        id: "lee",
+        name: "Lee",
+        role: "Executive Function Coach",
+        bio: "30+ years across education, behavioral therapy, and executive function coaching. Works with clients of any age, and with the parents supporting a younger client.",
+        tags: ["ADHD strategies", "All ages", "Parents & families", "Mindfulness", "Stress + calm"],
+        photo: "https://nfil.net/wp-content/uploads/2024/05/Lee-Green-Headshot.jpg",
+        href: "https://nfil.net/who-we-are/our-team/lee-g/",
+        rate: 240,
+        extra: false,
+        best: true
+      },
+      {
+        id: "mary",
+        name: "Mary",
+        role: "Executive Function Coach · M.Ed",
+        bio: "Master’s in Literacy. Taught kindergarten through adulthood and weaves each client’s interests into study skills and executive function.",
+        tags: ["Master's degree", "K–12 students", "Special education", "Study skills", "All ages"],
+        photo: "https://nfil.net/wp-content/uploads/2025/03/16.png",
+        href: "https://nfil.net/who-we-are/our-team/mary-f/",
+        rate: 220,
+        extra: false
+      },
+      {
+        id: "erin",
+        name: "Erin",
+        role: "Executive Function Coach · MSEd",
+        bio: "20+ years teaching and coaching, age 8 through adulthood. Starts from strengths and helps clients through academic and personal challenges.",
+        tags: ["Master's degree", "Kids through adults", "Strengths-based", "Academic support", "Transitions"],
+        photo: "https://nfil.net/wp-content/uploads/2025/04/11.png",
+        href: "https://nfil.net/who-we-are/our-team/erin-m/",
+        rate: 235,
+        extra: false
+      },
+      {
+        id: "carrie",
+        name: "Carrie",
+        role: "Executive Function Coach",
+        bio: "Nearly 20 years teaching middle and high school. Helps clients break overwhelming goals into steps they can actually start.",
+        tags: ["Master's degree", "Middle & high school", "All ages", "Follow-through", "Goal setting"],
+        photo: "https://nfil.net/wp-content/uploads/2025/02/Carrie-Weinrib.png",
+        href: "https://nfil.net/who-we-are/our-team/carrie-w/",
+        rate: 245,
+        extra: true
+      },
+      {
+        id: "jon",
+        name: "Jon",
+        role: "Executive Function Coach · MSEd",
+        bio: "Master’s in Education. Works with adult learners on practical strategies, confidence, and getting unstuck without judgment.",
+        tags: ["Master's degree", "Adult learners", "Confidence", "Practical strategies", "Accountability"],
+        photo: "https://nfil.net/wp-content/uploads/2025/04/12.png",
+        href: "https://nfil.net/who-we-are/our-team/jon-g/",
+        rate: 240,
+        extra: true
+      }
+    ];
+
+    let days = [];
+    let availability = null;
+    const userTz = Intl.DateTimeFormat().resolvedOptions().timeZone || "America/New_York";
+    const FIRST_WEEK = (() => {
+      const d = new Date();
+      d.setDate(d.getDate() + ((8 - d.getDay()) % 7 || 7));
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    })();
+    // Sample openings, Mon-Sun in Eastern time. Two weeks that repeat.
+    const SAMPLE_WEEKS = {"lee":[[["11:00 AM","11:15 AM","11:30 AM","11:45 AM","12:00 PM","12:15 PM","12:30 PM","12:45 PM","01:00 PM","01:15 PM","01:30 PM","01:45 PM","02:00 PM","03:30 PM","03:45 PM","04:00 PM","06:00 PM"],["10:00 AM","12:45 PM","01:00 PM","03:00 PM","03:15 PM","03:30 PM","03:45 PM","04:00 PM","04:15 PM","04:30 PM","04:45 PM","05:00 PM"],["10:30 AM","10:45 AM","11:00 AM","11:15 AM","11:30 AM","11:45 AM","12:00 PM","12:15 PM","12:30 PM","05:00 PM","05:15 PM","05:30 PM","05:45 PM","06:00 PM"],["09:00 AM","10:30 AM","10:45 AM","11:00 AM","11:15 AM","11:30 AM","11:45 AM","12:00 PM","12:15 PM","12:30 PM","12:45 PM","01:00 PM","03:45 PM","04:00 PM","04:15 PM","04:30 PM","04:45 PM","05:00 PM","05:15 PM","05:30 PM","05:45 PM","06:00 PM"],["09:00 AM","11:00 AM","11:15 AM","11:30 AM","11:45 AM","12:00 PM","12:15 PM","12:30 PM","12:45 PM","01:00 PM","01:15 PM"],[],[]],[["11:00 AM","11:15 AM","11:30 AM","11:45 AM","12:00 PM","12:15 PM","12:30 PM","12:45 PM","01:00 PM","01:15 PM","01:30 PM","01:45 PM","02:00 PM","03:30 PM","03:45 PM","04:00 PM","06:00 PM"],["10:00 AM","12:45 PM","01:00 PM","03:00 PM","03:15 PM","03:30 PM","03:45 PM","04:00 PM","04:15 PM","04:30 PM","04:45 PM","05:00 PM"],["10:30 AM","10:45 AM","11:00 AM","11:15 AM","11:30 AM","11:45 AM","12:00 PM","12:15 PM","12:30 PM","05:00 PM","05:15 PM","05:30 PM","05:45 PM","06:00 PM"],[],[],[],[]]],"carrie":[[[],[],[],[],[],[],[]],[["11:00 AM"],[],[],[],[],[],[]]],"jon":[[[],[],[],[],[],[],[]],[[],[],[],[],[],[],[]]],"mary":[[["03:00 PM","03:15 PM","03:30 PM","06:00 PM","06:15 PM","06:30 PM","08:45 PM","09:00 PM","09:15 PM","09:30 PM","09:45 PM","10:00 PM"],["11:00 AM","11:15 AM","11:30 AM","11:45 AM","12:00 PM","12:15 PM","12:30 PM","12:45 PM","01:00 PM","01:15 PM","01:30 PM","01:45 PM","02:00 PM","05:30 PM","05:45 PM","06:00 PM","06:15 PM","06:30 PM","06:45 PM","07:00 PM","10:00 PM"],["11:00 AM","11:15 AM","11:30 AM","11:45 AM","12:00 PM","12:15 PM","12:30 PM","12:45 PM","01:00 PM","01:15 PM","01:30 PM","01:45 PM","02:00 PM","02:15 PM","02:30 PM","02:45 PM","03:00 PM","03:15 PM","03:30 PM","03:45 PM","04:00 PM","04:15 PM","04:30 PM","06:00 PM","06:15 PM","06:30 PM","08:45 PM","09:00 PM","09:15 PM","09:30 PM","09:45 PM","10:00 PM"],["08:00 AM","08:15 AM","08:30 AM","08:45 AM","09:00 AM","09:15 AM","09:30 AM","09:45 AM","10:00 AM","10:15 AM","10:30 AM","10:45 AM","11:00 AM"],[],[],[]],[["03:30 PM","09:45 PM","10:00 PM"],["05:30 PM","05:45 PM","06:00 PM","06:15 PM","06:30 PM","06:45 PM","07:00 PM"],[],[],[],[],[]]],"erin":[[["08:00 PM"],[],["08:00 PM"],["07:30 PM","07:45 PM","08:00 PM"],[],[],[]],[["08:00 PM"],[],["08:00 PM"],["07:30 PM","07:45 PM","08:00 PM"],["06:30 PM","06:45 PM","07:00 PM","07:15 PM","07:30 PM","07:45 PM","08:00 PM"],[],["03:00 PM","03:15 PM","03:30 PM","03:45 PM","04:00 PM","04:15 PM","04:30 PM","04:45 PM","05:00 PM"]]]};
+    const DAY_MS = 86400000;
+    function easternToDate(dayMs, slot){
+      const wall = dayMs + slotMinutes(slot) * 60000;
+      const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hourCycle: "h23", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric" })
+        .formatToParts(new Date(wall)).map(x => [x.type, x.value]));
+      return new Date(wall + (wall - Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute)));
+    }
+    function sampleAvailability(coachId, weekStart, tz){
+      const start = Date.parse(weekStart + "T00:00:00Z"), first = Date.parse(FIRST_WEEK + "T00:00:00Z");
+      const iso = ms => new Date(ms).toISOString().slice(0, 10);
+      const found = {};
+      for (let n = -1; n <= 7; n++) {
+        const ms = start + n * DAY_MS, offset = Math.round((ms - first) / DAY_MS);
+        if (offset < 0) continue;
+        SAMPLE_WEEKS[coachId][Math.floor(offset / 7) % 2][offset % 7].forEach(slot => {
+          const at = easternToDate(ms, slot);
+          const day = new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit" }).format(at);
+          const time = new Intl.DateTimeFormat("en-US", { timeZone: tz, hour: "2-digit", minute: "2-digit", hour12: true }).format(at).replace(/\s/g, " ");
+          (found[day] = found[day] || []).push(time);
+        });
+      }
+      return { coach: coachId, source: "sample", days: [0, 1, 2, 3, 4, 5, 6].map(n => {
+        const ms = start + n * DAY_MS, fmt = o => new Intl.DateTimeFormat("en-US", { timeZone: "UTC", ...o }).format(new Date(ms));
+        return { id: iso(ms), iso: iso(ms), label: fmt({ weekday: "short" }), date: fmt({ month: "short", day: "numeric" }), slots: found[iso(ms)] || [] };
+      }) };
+    }
+    const HORIZON_WEEKS = 12;
+    const clientName = "Pablo";
+    const planOffers = [
+      { id: "flex", name: "Usage based subscription", what: "It auto renews when you're low on hours.", price: "$2,500", note: "$250 per hour for this first block", detail: "10 hours · $2,500 · $250/hr first block", amount: 2500 },
+      { id: "committed", name: "Committed subscription", what: "5 hours every 35 days", price: "$975", note: "Auto renews every 35 days.", detail: "5 hours every 35 days · $975", amount: 975 }
+    ];
+
+    const state = {
+      price: "plan",
+      screen: "coaches",
+      showMore: false,
+      coachId: null,
+      dayId: null,
+      slot: null,
+      loadingSlots: false,
+      slotError: null,
+      weekStart: FIRST_WEEK,
+      offerId: "flex",
+      hours: 5,
+      coupon: null
+    };
+    const coupons = {
+      START10: { type: "percent", value: 10, label: "10% off" },
+      NF200: { type: "amount", value: 200, label: "$200 off" }
+    };
+
+    const screens = [
+      ["coaches", "Coach"],
+      ["time", "Time"],
+      ["offer", "Plan"],
+      ["pay", "Pay"],
+      ["done", "Confirmed"]
+    ];
+
+    function screenIndex(id){
+      return screens.findIndex(([screenId]) => screenId === id);
+    }
+
+    function stepLabel(id, fallback){
+      if (id === "offer" && state.price === "coach") return "Hours";
+      return fallback;
+    }
+
+    function coach(){ return coaches.find(c => c.id === state.coachId); }
+    function openCoachVideo(coachId){
+      const selected = coaches.find(c => c.id === coachId);
+      if (!selected) return;
+      const modal = document.getElementById("videoModal");
+      const video = document.getElementById("coachVideo");
+      const missing = document.getElementById("videoMissing");
+      document.getElementById("videoTitle").textContent = selected.name;
+      modal.classList.remove("hidden");
+      if (typeof selected.video === "string") {
+        missing.classList.add("hidden");
+        video.classList.remove("hidden");
+        document.getElementById("videoNote").textContent = "20-second intro";
+        video.src = selected.video;
+        video.play().catch(() => {});
+      } else {
+        video.pause();
+        video.removeAttribute("src");
+        video.load();
+        video.classList.add("hidden");
+        missing.classList.remove("hidden");
+        missing.textContent = `This needs a real 20-second clip of ${selected.name} talking about themselves and how they work.`;
+        document.getElementById("videoNote").textContent = `Waiting for ${selected.name}'s recording`;
+      }
+    }
+    function closeCoachVideo(){
+      const modal = document.getElementById("videoModal");
+      const video = document.getElementById("coachVideo");
+      video.pause();
+      video.removeAttribute("src");
+      video.load();
+      modal.classList.add("hidden");
+    }
+    function money(n){ return "$" + n.toLocaleString("en-US"); }
+    function coachOffer(){
+      const c = coach();
+      const rate = c ? c.rate : 250;
+      return { id: "hours", name: state.hours + " hours", detail: money(rate) + "/hr · sample coach rate", amount: rate * state.hours };
+    }
+    function offer(){
+      if (state.price === "coach") return coachOffer();
+      return planOffers.find(p => p.id === state.offerId) || planOffers[0];
+    }
+
+    function renderSteps(){
+      const current = screenIndex(state.screen);
+      const currentLabel = stepLabel(screens[current][0], screens[current][1]);
+      document.getElementById("progressKicker").textContent = `Step ${current + 1} of ${screens.length} · ${currentLabel}`;
+      document.getElementById("progressFill").style.width = `${((current + 1) / screens.length) * 100}%`;
+      document.getElementById("steps").innerHTML = screens.map(([id, label], index) => {
+        const name = stepLabel(id, label);
+        const done = index < current || (state.screen === "done" && index === current);
+        const on = index === current;
+        const num = done ? "✓" : String(index + 1);
+        const inner = `<span class="step-num" aria-hidden="true">${num}</span><span class="step-label">${name}</span>`;
+        if (done) {
+          return `<li class="done"><button class="step done" data-screen="${id}" type="button" aria-label="Go back to ${name}">${inner}</button></li>`;
+        }
+        return `<li class="${on ? "current" : "todo"}"><span class="step${on ? " on" : ""}"${on ? ' aria-current="step"' : ""}>${inner}</span></li>`;
+      }).join("");
+    }
+
+    function renderCoaches(){
+      document.getElementById("coachTitle").textContent = `${clientName}, these coaches were selected for you.`;
+      const list = coaches.filter(c => state.showMore || !c.extra);
+      document.getElementById("coachGrid").innerHTML = list.map(c => `
+        <article class="card${state.coachId === c.id ? " pick" : ""}${c.best ? " best" : ""}">
+          ${c.best ? `<div class="best-ribbon"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.8 5.9 6.5.8-4.8 4.5 1.3 6.4L12 17l-5.8 3.2 1.3-6.4-4.8-4.5 6.5-.8z"/></svg>Best pick</span></div>` : ""}
+          <div class="who">
+            ${c.photo
+              ? `<button class="photo-btn" data-video="${c.id}" type="button" aria-label="Play ${c.name}'s intro video"><img class="avatar" src="${c.photo}" alt=""><span class="play">▶</span></button>`
+              : `<div class="avatar">${c.name.slice(0,1)}</div>`}
+            <div>
+              <h3>${c.name}</h3>
+              <div class="role">${c.role}</div>
+            </div>
+          </div>
+          <p class="bio">${c.bio}</p>
+          <div class="tags">${(c.tags || []).map(tag => `<span class="tag">${tag}</span>`).join("")}</div>
+          ${state.price === "coach" ? `<div class="rate">${money(c.rate)}/hr · sample</div>` : ""}
+          <a class="bio-link" href="${c.href}" target="_blank" rel="noreferrer">Read full bio</a>
+          <button class="btn" data-coach="${c.id}" type="button">I want to work with ${c.name}</button>
+        </article>
+      `).join("");
+      document.getElementById("showMore").classList.toggle("hidden", state.showMore);
+    }
+
+    function slotsForDay(dayId){
+      const day = days.find(d => d.id === dayId);
+      return day ? day.slots : [];
+    }
+
+    function firstOpenDay(){
+      return days.find(d => d.slots.length) || days[0] || null;
+    }
+
+    const TZ_ABBR = {
+      "America/New_York": "ET",
+      "America/Detroit": "ET",
+      "America/Chicago": "CT",
+      "America/Denver": "MT",
+      "America/Phoenix": "MST",
+      "America/Los_Angeles": "PT",
+      "America/Anchorage": "AKT",
+      "Pacific/Honolulu": "HT",
+      "America/Buenos_Aires": "ART",
+      "America/Argentina/Buenos_Aires": "ART",
+      "America/Sao_Paulo": "BRT",
+      "America/Mexico_City": "CT",
+      "America/Toronto": "ET",
+      "America/Vancouver": "PT",
+      "Europe/London": "UK",
+      "Europe/Madrid": "CET",
+      "Europe/Paris": "CET",
+      "Asia/Tokyo": "JST",
+      "Australia/Sydney": "AET",
+      "UTC": "UTC"
+    };
+
+    function tzPart(style){
+      const part = new Intl.DateTimeFormat("en-US", { timeZone: userTz, timeZoneName: style })
+        .formatToParts(new Date())
+        .find(p => p.type === "timeZoneName");
+      return part ? part.value : "";
+    }
+
+    function tzShort(){
+      if (TZ_ABBR[userTz]) return TZ_ABBR[userTz];
+      const short = tzPart("short");
+      if (short && !/^GMT|^UTC/.test(short)) return short;
+      const generic = tzPart("shortGeneric");
+      if (generic) return generic.replace(/\s+Time$/, "");
+      return short || userTz;
+    }
+
+    function tzPlace(){
+      return (userTz.split("/").pop() || userTz).replace(/_/g, " ");
+    }
+
+    function tzLabel(){
+      return `${tzPlace()} (${tzShort()})`;
+    }
+
+    function weekLabel(startIso){
+      const start = new Date(startIso + "T12:00:00");
+      const end = new Date(start);
+      end.setDate(start.getDate() + 6);
+      const fmt = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric" });
+      return `${fmt.format(start)} – ${fmt.format(end)}`;
+    }
+
+    const WEEKDAYS = {
+      Mon: "Monday", Tue: "Tuesday", Wed: "Wednesday", Thu: "Thursday",
+      Fri: "Friday", Sat: "Saturday", Sun: "Sunday"
+    };
+
+    function dayNumber(day){
+      return (day.date || "").split(" ").pop() || day.date;
+    }
+
+    function ordinalDay(n){
+      const teen = n % 100;
+      if (teen >= 11 && teen <= 13) return `${n}th`;
+      if (n % 10 === 1) return `${n}st`;
+      if (n % 10 === 2) return `${n}nd`;
+      if (n % 10 === 3) return `${n}rd`;
+      return `${n}th`;
+    }
+
+    function sessionDateLabel(day){
+      const iso = day.iso || day.id;
+      const value = new Date(`${iso}T12:00:00`);
+      const weekday = value.toLocaleDateString("en-US", { weekday: "short" });
+      const month = value.toLocaleDateString("en-US", { month: "short" });
+      return `${weekday}, ${month} ${ordinalDay(value.getDate())}`;
+    }
+
+    function slotMinutes(slot){
+      const match = String(slot).match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
+      if (!match) return 0;
+      let hour = Number(match[1]) % 12;
+      if (match[3].toUpperCase() === "PM") hour += 12;
+      return hour * 60 + Number(match[2]);
+    }
+
+    function slotPeriod(slot){
+      const hour = Math.floor(slotMinutes(slot) / 60);
+      if (hour < 5) return "Late night";
+      if (hour < 12) return "Morning";
+      if (hour < 17) return "Afternoon";
+      if (hour < 21) return "Evening";
+      return "Night";
+    }
+
+    function groupedSlots(slots){
+      const order = ["Late night", "Morning", "Afternoon", "Evening", "Night"];
+      const groups = new Map();
+      [...slots].sort((a, b) => slotMinutes(a) - slotMinutes(b)).forEach(slot => {
+        const period = slotPeriod(slot);
+        if (!groups.has(period)) groups.set(period, []);
+        groups.get(period).push(slot);
+      });
+      return order.filter(period => groups.has(period)).map(period => [period, groups.get(period)]);
+    }
+
+    function isoDate(value){
+      const year = value.getFullYear();
+      const month = String(value.getMonth() + 1).padStart(2, "0");
+      const day = String(value.getDate()).padStart(2, "0");
+      return `${year}-${month}-${day}`;
+    }
+
+    function weekStartAt(index){
+      const start = new Date(FIRST_WEEK + "T12:00:00");
+      start.setDate(start.getDate() + index * 7);
+      return isoDate(start);
+    }
+
+    function weekIndex(startIso){
+      const first = new Date(FIRST_WEEK + "T12:00:00");
+      const current = new Date(startIso + "T12:00:00");
+      return Math.round((current - first) / (7 * 24 * 60 * 60 * 1000));
+    }
+
+    async function loadAvailability(coachId){
+      state.loadingSlots = true;
+      state.slotError = null;
+      state.slot = null;
+      availability = null;
+      days = [];
+      renderTime();
+      try {
+        const data = sampleAvailability(coachId, state.weekStart, userTz);
+        availability = data;
+        days = data.days || [];
+        const open = firstOpenDay();
+        state.dayId = open ? open.id : null;
+      } catch (err) {
+        state.slotError = err.message || "Could not load openings";
+      }
+      state.loadingSlots = false;
+      renderTime();
+    }
+
+    function renderTime(){
+      const c = coach();
+      document.getElementById("timeTitle").textContent = c ? `Choose your first session with ${c.name}.` : "Choose your first session.";
+      document.getElementById("availTitle").textContent = c ? `Available times to work with ${c.name}` : "Available times to work with your coach";
+      document.getElementById("weekLabel").textContent = weekLabel(state.weekStart);
+      document.getElementById("prevWeek").disabled = weekIndex(state.weekStart) <= 0;
+      document.getElementById("nextWeek").disabled = weekIndex(state.weekStart) >= HORIZON_WEEKS - 1;
+      document.getElementById("tzNote").textContent = `Times in ${tzLabel()}`;
+      document.getElementById("days").innerHTML = days.map(d => {
+        const selected = state.dayId === d.id;
+        const open = d.slots.length > 0;
+        const label = `${WEEKDAYS[d.label] || d.label}, ${d.date}${open ? `, ${d.slots.length} opening${d.slots.length === 1 ? "" : "s"}` : ", closed"}`;
+        return `
+        <button class="day${selected ? " on" : ""}${open ? "" : " empty"}" data-day="${d.id}" type="button" aria-pressed="${selected}" aria-label="${label}"${open ? "" : " disabled"}>
+          <b>${d.label}</b>
+          <span class="num">${dayNumber(d)}</span>
+          <span class="count">${open ? d.slots.length : "Closed"}</span>
+        </button>`;
+      }).join("");
+      const slots = slotsForDay(state.dayId);
+      const dayForHead = days.find(d => d.id === state.dayId);
+      const slotHead = document.getElementById("slotHead");
+      if (dayForHead && slots.length) {
+        slotHead.classList.remove("hidden");
+        slotHead.innerHTML = `${WEEKDAYS[dayForHead.label] || dayForHead.label}, ${dayForHead.date}<span>${slots.length} opening${slots.length === 1 ? "" : "s"}</span>`;
+      } else {
+        slotHead.classList.add("hidden");
+        slotHead.textContent = "";
+      }
+      document.getElementById("slots").innerHTML = groupedSlots(slots).map(([period, periodSlots]) => `
+        <div class="slot-group">
+          <h4>${period}</h4>
+          <div class="slots">${periodSlots.map(slot => `
+            <button class="slot${state.slot === slot ? " on" : ""}" data-slot="${slot}" type="button" aria-pressed="${state.slot === slot}" aria-label="${slot}${state.slot === slot ? ", selected" : ""}">${slot}</button>
+          `).join("")}</div>
+        </div>
+      `).join("");
+      const status = document.getElementById("slotStatus");
+      if (!c) status.textContent = "Choose a coach first.";
+      else if (state.loadingSlots) status.textContent = `Checking ${c.name}'s calendar…`;
+      else if (state.slotError) status.textContent = state.slotError;
+      else if (availability && availability.unavailable_reason) status.textContent = availability.unavailable_reason;
+      else if (!days.some(d => d.slots.length)) {
+        status.textContent = weekIndex(state.weekStart) >= HORIZON_WEEKS - 1
+          ? `${c.name} has no openings this week.`
+          : `${c.name} has no openings this week. Try the next week.`;
+      }
+      else if (!slots.length) status.textContent = "No openings this day.";
+      else status.textContent = "";
+      const day = days.find(d => d.id === state.dayId);
+      const photo = document.getElementById("pickPhoto");
+      photo.src = c && c.photo ? c.photo : "";
+      photo.alt = c ? c.name : "";
+      document.getElementById("pickName").textContent = c ? c.name : "Your coach";
+      document.getElementById("pickRole").textContent = c ? c.role : "";
+      document.getElementById("pickDay").textContent = day ? `${day.label} ${day.date}` : "Choose a day";
+      document.getElementById("pickTime").textContent = state.slot ? state.slot : "Choose a time";
+      document.getElementById("pickTz").textContent = tzLabel();
+      document.getElementById("pickDayRow").classList.toggle("ready", Boolean(day));
+      document.getElementById("pickTimeRow").classList.toggle("ready", Boolean(state.slot));
+      document.getElementById("toOffer").disabled = !(c && state.slot);
+    }
+
+    function renderOffer(){
+      const c = coach();
+      if (state.price === "coach") {
+        document.getElementById("offerHold").textContent = "Available hours";
+        document.getElementById("offerTitle").textContent = "Choose how many hours to start with.";
+        document.getElementById("offerLead").textContent = "Your coach and time stay selected. Nothing is charged on this screen.";
+        document.getElementById("plans").innerHTML = [5, 10].map(h => {
+          const on = state.hours === h;
+          const rate = c ? c.rate : 250;
+          return `
+          <button class="plan${on ? " on" : ""}" data-hours="${h}" type="button" role="radio" aria-checked="${on}">
+            <span class="plan-top"><b>${h} hours</b>${on ? `<span class="plan-flag">Selected</span>` : ""}</span>
+            <span class="plan-what">${c ? c.name : "Your coach"} · ${money(rate)} per hour</span>
+            <span class="plan-price">${money(rate * h)}</span>
+            <span class="plan-note">Sample coach rate for this mock</span>
+          </button>`;
+        }).join("");
+      } else {
+        document.getElementById("offerHold").textContent = "Available Plans";
+        document.getElementById("offerTitle").textContent = "Choose how you want to start.";
+        document.getElementById("offerLead").textContent = "Your coach and time stay selected. Nothing is charged on this screen.";
+        document.getElementById("plans").innerHTML = planOffers.map(p => {
+          const on = state.offerId === p.id;
+          return `
+          <button class="plan${on ? " on" : ""}" data-offer="${p.id}" type="button" role="radio" aria-checked="${on}">
+            <span class="plan-top"><b>${p.name}</b>${on ? `<span class="plan-flag">Selected</span>` : ""}</span>
+            <span class="plan-what">${p.what}</span>
+            <span class="plan-price">${p.price}</span>
+            <span class="plan-note">${p.note}</span>
+          </button>`;
+        }).join("");
+      }
+      fillSummary("offerSummary");
+    }
+
+    function moneyExact(n){
+      return n.toLocaleString("en-US", { style: "currency", currency: "USD" });
+    }
+    function isSubscription(){
+      return state.price === "plan" && state.offerId === "committed";
+    }
+    function couponDiscount(subtotal){
+      const coupon = state.coupon ? coupons[state.coupon] : null;
+      if (!coupon) return 0;
+      const raw = coupon.type === "percent" ? subtotal * coupon.value / 100 : coupon.value;
+      return Math.min(subtotal, Math.round(raw * 100) / 100);
+    }
+    function payableAmount(){
+      const subtotal = offer().amount;
+      return Math.round((subtotal - couponDiscount(subtotal)) * 100) / 100;
+    }
+    function setCouponMessage(text, kind){
+      const msg = document.getElementById("couponMsg");
+      msg.textContent = text || "";
+      msg.classList.toggle("ok", kind === "ok");
+      msg.classList.toggle("err", kind === "err");
+    }
+    function applyCoupon(){
+      const input = document.getElementById("couponCode");
+      const code = (input.value || "").trim().toUpperCase();
+      input.value = code;
+      if (!code) {
+        setCouponMessage("Enter a coupon code, or leave this blank.", "err");
+        return;
+      }
+      if (!coupons[code]) {
+        state.coupon = null;
+        setCouponMessage("That code did not work. Check the spelling and try again.", "err");
+        renderCheckout();
+        return;
+      }
+      state.coupon = code;
+      renderCheckout();
+      setCouponMessage(`${code} applied. ${coupons[code].label}.`, "ok");
+    }
+    function removeCoupon(){
+      state.coupon = null;
+      document.getElementById("couponCode").value = "";
+      setCouponMessage("");
+      renderCheckout();
+    }
+    function renderCheckout(){
+      const c = coach();
+      const day = days.find(d => d.id === state.dayId);
+      const o = offer();
+      const subtotal = o.amount;
+      const discount = couponDiscount(subtotal);
+      const total = payableAmount();
+      const amount = moneyExact(total);
+      const subtotalText = moneyExact(subtotal);
+      document.getElementById("stripeAmount").innerHTML = isSubscription()
+        ? `${amount}<small>every 35 days</small>`
+        : amount;
+      document.getElementById("stripeProduct").textContent = o.name;
+      document.getElementById("stripeProductDetail").textContent = o.detail;
+      document.getElementById("stripeSession").textContent = c && day && state.slot
+        ? `First session with ${c.name} · ${day.label} ${day.date} · ${state.slot} ${tzShort()}`
+        : "First session";
+      document.getElementById("stripeSubtotal").textContent = subtotalText;
+      document.getElementById("stripeDiscountRow").classList.toggle("hidden", !discount);
+      document.getElementById("stripeDiscountLabel").textContent = state.coupon ? `Coupon ${state.coupon}` : "Coupon";
+      document.getElementById("stripeDiscount").textContent = "−" + moneyExact(discount);
+      document.getElementById("stripeTotal").textContent = amount;
+      document.getElementById("payNow").textContent = isSubscription() ? `Subscribe ${amount}` : `Pay ${amount}`;
+      const applied = Boolean(state.coupon && discount);
+      document.getElementById("applyCoupon").classList.toggle("hidden", applied);
+      document.getElementById("removeCoupon").classList.toggle("hidden", !applied);
+      document.getElementById("couponCode").disabled = applied;
+      if (applied) document.getElementById("couponCode").value = state.coupon;
+    }
+
+    function fillSummary(id){
+      const c = coach();
+      const day = days.find(d => d.id === state.dayId);
+      const o = offer();
+      document.getElementById(id).innerHTML = `
+        <h3>Your booking</h3>
+        <div><span>Coach</span><span>${c ? c.name : "—"}</span></div>
+        <div><span>First session</span>${state.slot && day ? `<span class="session-when"><span>${sessionDateLabel(day)}</span><span>${state.slot}</span></span>` : "<span>—</span>"}</div>
+        <div><span>${state.price === "coach" ? "Hours" : "Plan"}</span><span>${o.name}</span></div>
+        <div><span>Due on the next screen</span><span>${money(o.amount)}</span></div>
+        <p style="margin-top:16px"><button class="btn block" data-next="pay" type="button">Continue to pay</button></p>
+        <p class="summary-note">You can go back to change the coach or time. The session is confirmed only after payment.</p>
+      `;
+    }
+
+    function show(screen){
+      state.screen = screen;
+      ["coaches","time","offer","pay","done"].forEach(id => {
+        document.getElementById("screen-" + id).classList.toggle("hidden", id !== screen);
+      });
+      renderSteps();
+      renderCoaches();
+      renderTime();
+      renderOffer();
+      renderCheckout();
+      if (screen === "done") renderDone();
+      window.scrollTo(0, 0);
+    }
+
+    function sessionTimeLabel(slot){
+      return String(slot || "").replace(/^0/, "");
+    }
+
+    function renderDone(){
+      const c = coach();
+      const day = days.find(d => d.id === state.dayId);
+      const o = offer();
+      const email = (document.getElementById("stripeEmail").value || "").trim();
+      const paid = moneyExact(payableAmount());
+      const title = document.getElementById("doneTitle");
+      title.textContent = c
+        ? `Your first session with ${c.name} is confirmed.`
+        : "Your first session is confirmed.";
+      document.getElementById("splashTitle").textContent = "You're all set.";
+      document.getElementById("doneLead").textContent = "You chose a coach, a time, and a way to start. This was the hard part, and you did it.";
+      const photo = document.getElementById("donePhoto");
+      photo.src = c && c.photo ? c.photo : "";
+      photo.alt = "";
+      document.getElementById("doneCoach").textContent = c ? c.name : "Your coach";
+      document.getElementById("doneRole").textContent = c ? c.role : "";
+      const when = day && state.slot
+        ? `<span class="ok-when"><span>${sessionDateLabel(day)}</span><span>${sessionTimeLabel(state.slot)} ${tzShort()}</span></span>`
+        : "—";
+      const couponNote = state.coupon ? `<span class="coupon-note">Coupon ${state.coupon} applied</span>` : "";
+      document.getElementById("doneFacts").innerHTML = `
+        <div class="ok-fact"><span>First session</span><strong>${when}</strong></div>
+        <div class="ok-fact"><span>Length</span><strong>60 minutes</strong></div>
+        <div class="ok-fact plan">
+          <div class="plan-main">
+            <span>${state.price === "coach" ? "Hours" : "Plan"}</span>
+            <strong>${o.name}</strong>
+            ${couponNote}
+          </div>
+          <div class="plan-pay">
+            <span class="plan-amount">${paid}</span>
+            <span class="paid-badge">PAID</span>
+          </div>
+        </div>
+      `;
+      document.getElementById("doneEmail").textContent = email
+        ? `A confirmation email is on its way to ${email}, with the date, time, and session details.`
+        : "A confirmation email is on its way, with the date, time, and session details.";
+      document.getElementById("doneMeet").textContent = c
+        ? `${c.name} will meet you at the time above. You do not need to prepare anything special.`
+        : "Your coach will meet you at the time above. You do not need to prepare anything special.";
+      playSplash();
+    }
+
+    let splashTimer = null;
+    function finishSplash(){
+      const splash = document.getElementById("splash");
+      const body = document.getElementById("doneBody");
+      if (splashTimer) clearTimeout(splashTimer);
+      splashTimer = null;
+      splash.classList.add("leave");
+      splash.setAttribute("aria-hidden", "true");
+      body.classList.add("show");
+      body.removeAttribute("inert");
+      document.getElementById("doneTitle").focus({ preventScroll: true });
+    }
+    function playSplash(){
+      const splash = document.getElementById("splash");
+      const body = document.getElementById("doneBody");
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (splashTimer) clearTimeout(splashTimer);
+      splash.classList.remove("leave");
+      splash.removeAttribute("aria-hidden");
+      body.classList.remove("show");
+      body.setAttribute("inert", "");
+      splash.querySelectorAll(".splash-glow,.splash-ring,.splash-check,.splash-check path,.splash h2,.splash p,.splash-dots i").forEach(el => {
+        el.style.animation = "none";
+        void el.offsetWidth;
+        el.style.animation = "";
+      });
+      if (reduce) {
+        finishSplash();
+        return;
+      }
+      document.getElementById("splashSkip").focus({ preventScroll: true });
+      splashTimer = setTimeout(finishSplash, 2600);
+    }
+
+    document.body.addEventListener("click", (event) => {
+      if (event.target.id === "videoModal" || event.target.id === "closeVideo") {
+        closeCoachVideo();
+        return;
+      }
+      const videoBtn = event.target.closest("[data-video]");
+      if (videoBtn) {
+        openCoachVideo(videoBtn.dataset.video);
+        return;
+      }
+      const price = event.target.closest("[data-price]");
+      if (price) {
+        state.price = price.dataset.price;
+        document.querySelectorAll("[data-price]").forEach(btn => btn.classList.toggle("on", btn.dataset.price === state.price));
+        renderCoaches();
+        renderOffer();
+        renderCheckout();
+        renderSteps();
+        return;
+      }
+      const step = event.target.closest("[data-screen]");
+      if (step) {
+        const target = step.dataset.screen;
+        if (screenIndex(target) >= screenIndex(state.screen)) return;
+        show(target);
+        if (target === "time" && state.coachId && (!availability || availability.coach !== state.coachId)) {
+          loadAvailability(state.coachId);
+        }
+        return;
+      }
+      const pick = event.target.closest("[data-coach]");
+      if (pick) {
+        state.coachId = pick.dataset.coach;
+        state.weekStart = FIRST_WEEK;
+        show("time");
+        loadAvailability(state.coachId);
+        return;
+      }
+      if (event.target.id === "prevWeek" || event.target.id === "nextWeek") {
+        const next = weekIndex(state.weekStart) + (event.target.id === "nextWeek" ? 1 : -1);
+        if (next >= 0 && next < HORIZON_WEEKS && state.coachId) {
+          state.weekStart = weekStartAt(next);
+          loadAvailability(state.coachId);
+        }
+        return;
+      }
+      const day = event.target.closest("[data-day]");
+      if (day) { state.dayId = day.dataset.day; state.slot = null; renderTime(); return; }
+      const slot = event.target.closest("[data-slot]");
+      if (slot) { state.slot = slot.dataset.slot; renderTime(); return; }
+      const plan = event.target.closest("[data-offer]");
+      if (plan) { state.offerId = plan.dataset.offer; renderOffer(); return; }
+      const hours = event.target.closest("[data-hours]");
+      if (hours) { state.hours = Number(hours.dataset.hours); renderOffer(); return; }
+      if (event.target.id === "showMore") { state.showMore = true; renderCoaches(); return; }
+      if (event.target.id === "toOffer") { if (state.coachId && state.slot) show("offer"); return; }
+      if (event.target.closest("[data-next='pay']")) { show("pay"); return; }
+      if (event.target.id === "backToOffer") { show("offer"); return; }
+      if (event.target.id === "applyCoupon") { applyCoupon(); return; }
+      if (event.target.id === "removeCoupon") { removeCoupon(); return; }
+      if (event.target.id === "payNow") { show("done"); return; }
+      if (event.target.id === "splashSkip") { finishSplash(); return; }
+      if (event.target.id === "restart") {
+        state.coachId = null; state.slot = null; state.showMore = false; state.weekStart = FIRST_WEEK;
+        state.coupon = null;
+        document.getElementById("couponCode").value = "";
+        document.getElementById("couponCode").disabled = false;
+        setCouponMessage("");
+        show("coaches");
+      }
+    });
+
+    document.getElementById("stripeForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      show("done");
+    });
+
+    document.getElementById("couponCode").addEventListener("keydown", (event) => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        applyCoupon();
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") closeCoachVideo();
+    });
+
+    show("coaches");
+  </script>
+</body>
+</html>

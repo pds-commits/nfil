@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Best pick options · private coach close</title>
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --ink:#151A21;
+      --navy:#1E2731;
+      --blue:#3B8FEA;
+      --blue-deep:#175599;
+      --paper:#F6F7F9;
+      --line-light:#DFE3E8;
+      --on-light:#1B222B;
+      --on-light-mute:#5B6673;
+      --display:'Sora',system-ui,sans-serif;
+      --text:'Source Sans 3',system-ui,sans-serif;
+    }
+    *,*::before,*::after{box-sizing:border-box}
+    body{margin:0;background:var(--paper);color:var(--on-light);font-family:var(--text);font-size:18px;line-height:1.6}
+    img{max-width:100%;display:block}
+    h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.15;letter-spacing:-.02em;margin:0}
+    h1{font-size:clamp(1.7rem,3.4vw,2.4rem)}
+    h2{font-size:1.15rem}
+    h3{font-size:1.12rem}
+    p{margin:0}
+    .mockbar{
+      background:var(--ink);color:#fff;font-size:.86rem;padding:10px 28px;
+      display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;
+    }
+    .mockbar strong{font-family:var(--display);font-weight:500}
+    .mockbar a{color:#fff;font-weight:600}
+    .wrap{max-width:1160px;margin:0 auto;padding:32px 28px 64px}
+    .intro{max-width:68ch}
+    .intro p{margin-top:10px;color:var(--on-light-mute)}
+    .jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+    .jump a{
+      text-decoration:none;color:var(--blue-deep);background:#fff;border:1.5px solid var(--line-light);
+      border-radius:999px;padding:6px 12px;font-size:.88rem;font-weight:600;
+    }
+    .option{margin-top:42px;scroll-margin-top:18px}
+    .option-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px;margin-bottom:8px}
+    .option-head .num{
+      font-family:var(--display);font-size:.82rem;font-weight:600;color:var(--blue-deep);
+      letter-spacing:.06em;text-transform:uppercase;
+    }
+    .option-note{color:var(--on-light-mute);font-size:.98rem;max-width:72ch;margin-bottom:18px}
+    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+    .card{
+      position:relative;overflow:hidden;
+      background:#fff;border:1.5px solid var(--line-light);border-radius:14px;padding:20px;
+      display:flex;flex-direction:column;gap:12px;
+    }
+    .card.best{border-color:#B9D3F2;background:linear-gradient(180deg,#F3F8FE 0%,#FFFFFF 92px)}
+    .who{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
+    .avatar{
+      width:148px;height:148px;border-radius:50%;object-fit:cover;object-position:center 18%;
+      background:var(--navy);
+    }
+    .photo-btn{position:relative;display:inline-block;border-radius:50%}
+    .photo-btn .play{
+      position:absolute;right:6px;bottom:6px;width:38px;height:38px;border-radius:50%;
+      background:var(--blue);color:#0A1B2D;display:flex;align-items:center;justify-content:center;
+      font-size:14px;font-weight:700;box-shadow:0 4px 12px rgba(21,26,33,.25);
+    }
+    .role{font-size:.9rem;color:var(--on-light-mute)}
+    .bio{font-size:.98rem;line-height:1.7;flex:1}
+    .tags{display:flex;flex-wrap:wrap;gap:6px}
+    .tag{
+      display:inline-block;background:#E6F0FC;color:var(--blue-deep);
+      border-radius:999px;padding:4px 10px;font-size:.78rem;font-weight:600;line-height:1.3;
+    }
+    .bio-link{font-size:.88rem;font-weight:600;color:var(--blue-deep);text-decoration:underline}
+    .btn{
+      display:block;font-family:var(--text);font-weight:600;text-align:center;
+      border-radius:6px;background:var(--blue);color:#0A1B2D;padding:12px 18px;font-size:1rem;
+    }
+    .star{width:13px;height:13px;fill:currentColor;flex:none}
+
+    /* 1. Current corner ribbon */
+    .best-ribbon{position:absolute;top:0;right:0;width:118px;height:118px;overflow:hidden;pointer-events:none}
+    .best-ribbon span{
+      position:absolute;top:24px;right:-34px;width:150px;transform:rotate(45deg);
+      background:var(--blue-deep);color:#fff;text-align:center;
+      font-family:var(--display);font-size:.72rem;font-weight:600;letter-spacing:.04em;line-height:1;
+      padding:7px 0;box-shadow:0 2px 6px rgba(23,85,153,.22);
+      display:flex;align-items:center;justify-content:center;gap:4px;
+    }
+    .best-ribbon .star{width:11px;height:11px}
+
+    /* 2. Hanging bookmark */
+    .bookmark{
+      position:absolute;top:0;left:22px;width:58px;height:92px;
+      background:var(--blue-deep);color:#fff;
+      clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);
+      display:flex;flex-direction:column;align-items:center;gap:4px;
+      padding-top:12px;text-align:center;
+      font-family:var(--display);font-size:.72rem;font-weight:600;line-height:1.15;letter-spacing:.02em;
+      filter:drop-shadow(0 3px 4px rgba(23,85,153,.18));
+    }
+    .bookmark .star{width:16px;height:16px;color:#FFD56A}
+
+    /* Top band */
+    .card.band{padding-top:0}
+    .top-band{
+      margin:0 -20px 6px;padding:9px 16px;
+      background:var(--blue-deep);color:#fff;
+      display:flex;align-items:center;justify-content:center;gap:7px;
+      font-family:var(--display);font-size:.82rem;font-weight:600;letter-spacing:.04em;
+    }
+    .top-band .star{color:#FFD56A;width:14px;height:14px}
+
+    @media (max-width:900px){
+      .grid{grid-template-columns:1fr}
+      .wrap{padding:24px 16px 48px}
+    }
+  </style>
+</head>
+<body>
+  <div class="mockbar">
+    <strong>Design mock · Best pick options</strong>
+    <a href="./">Back to the booking flow</a>
+  </div>
+  <main class="wrap">
+    <div class="intro">
+      <h1>Ways to mark Lee as the best pick</h1>
+      <p>Each option shows Lee on the left, with Mary and Erin beside him for comparison. The feature tags stay as they are in every option.</p>
+    </div>
+    <nav class="jump" aria-label="Best pick options">
+      <a href="#corner">1. Corner ribbon</a>
+      <a href="#bookmark">2. Hanging bookmark</a>
+      <a href="#band">3. Top band</a>
+    </nav>
+
+    <section class="option" id="corner">
+      <div class="option-head"><span class="num">Option 1</span><h2>Corner ribbon</h2></div>
+      <p class="option-note">The version currently on the booking flow. A diagonal ribbon crosses the top-right corner.</p>
+      <div class="grid" data-variant="corner"></div>
+    </section>
+
+    <section class="option" id="bookmark">
+      <div class="option-head"><span class="num">Option 2</span><h2>Hanging bookmark</h2></div>
+      <p class="option-note">A ribbon hangs from the top edge on the left, with a gold star and a notched end.</p>
+      <div class="grid" data-variant="bookmark"></div>
+    </section>
+
+    <section class="option" id="band">
+      <div class="option-head"><span class="num">Option 3</span><h2>Top band</h2></div>
+      <p class="option-note">A solid band runs across the top of the card and reads “Best pick for you”.</p>
+      <div class="grid" data-variant="band"></div>
+    </section>
+
+  </main>
+
+  <script>
+    const star = '<svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.8 5.9 6.5.8-4.8 4.5 1.3 6.4L12 17l-5.8 3.2 1.3-6.4-4.8-4.5 6.5-.8z"/></svg>';
+    const coaches = [
+      {
+        name: "Lee",
+        role: "Executive Function Coach",
+        bio: "30+ years across education, behavioral therapy, and executive function coaching. Works with clients of any age, and with the parents supporting a younger client.",
+        tags: ["ADHD strategies", "All ages", "Parents & families", "Mindfulness", "Stress + calm"],
+        photo: "https://nfil.net/wp-content/uploads/2024/05/Lee-Green-Headshot.jpg",
+        best: true
+      },
+      {
+        name: "Mary",
+        role: "Executive Function Coach · M.Ed",
+        bio: "Master’s in Literacy. Taught kindergarten through adulthood and weaves each client’s interests into study skills and executive function.",
+        tags: ["Master's degree", "K–12 students", "Special education", "Study skills", "All ages"],
+        photo: "https://nfil.net/wp-content/uploads/2025/03/16.png"
+      },
+      {
+        name: "Erin",
+        role: "Executive Function Coach · MSEd",
+        bio: "20+ years teaching and coaching, age 8 through adulthood. Starts from strengths and helps clients through academic and personal challenges.",
+        tags: ["Master's degree", "Kids through adults", "Strengths-based", "Academic support", "Transitions"],
+        photo: "https://nfil.net/wp-content/uploads/2025/04/11.png"
+      }
+    ];
+
+    function marker(variant, place) {
+      if (place === "card") {
+        if (variant === "corner") return `<div class="best-ribbon"><span>${star}Best pick</span></div>`;
+        if (variant === "bookmark") return `<div class="bookmark">${star}<span>Best<br>pick</span></div>`;
+        if (variant === "band") return `<div class="top-band">${star}Best pick for you</div>`;
+      }
+      return "";
+    }
+
+    function card(c, variant) {
+      const best = Boolean(c.best);
+      return `
+        <article class="card${best ? " best" : ""}${best && variant === "band" ? " band" : ""}">
+          ${best ? marker(variant, "card") : ""}
+          <div class="who">
+            <span class="photo-btn">
+              <img class="avatar" src="${c.photo}" alt="">
+              <span class="play" aria-hidden="true">▶</span>
+            </span>
+            <div>
+              <h3>${c.name}</h3>
+              <div class="role">${c.role}</div>
+            </div>
+          </div>
+          <p class="bio">${c.bio}</p>
+          <div class="tags">${c.tags.map(tag => `<span class="tag">${tag}</span>`).join("")}</div>
+          <a class="bio-link" href="#">Read full bio</a>
+          <span class="btn">I want to work with ${c.name}</span>
+        </article>`;
+    }
+
+    document.querySelectorAll("[data-variant]").forEach(grid => {
+      grid.innerHTML = coaches.map(c => card(c, grid.dataset.variant)).join("");
+    });
+  </script>
+</body>
+</html>
