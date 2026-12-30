@@ -2,7 +2,7 @@
 import math
 from pathlib import Path
 
-V = 23
+V = 24
 OUT = Path(__file__).parent
 
 REASSURE = "Free 30-minute call — no commitment."
@@ -877,21 +877,14 @@ REASONS = [
     "Social or communication skills (Strengthen relationships, flexibility, conflict)",
     "Work performance (Improve productivity, communication, balance)",
 ]
-SOURCES = [
-    ("Web Search (Organic)", "Web Search"),
-    ("Referral", "Professional Referral"),
-    ("Social media", "Social media"),
-    ("Current/Past Client", "Friend/Colleague"),
-    ("Other", "Other"),
-]
 REQ = ' <span class="req">*</span>'
 
 
 def contact_form(key, dark=False):
     """Mirrors the fields and behavior of nfil.net/contact-us without sending anything."""
-    def text(name, label, maxlen, mode="text"):
-        return (f'<div class="field"><label for="{key}-{name}">{label}{REQ}</label>'
-                f'<input type="text" inputmode="{mode}" id="{key}-{name}" name="{name}" maxlength="{maxlen}" aria-required="true"></div>')
+    def text(name, label, maxlen, mode="text", required=True):
+        return (f'<div class="field"><label for="{key}-{name}">{label}{REQ if required else ""}</label>'
+                f'<input type="text" inputmode="{mode}" id="{key}-{name}" name="{name}" maxlength="{maxlen}" aria-required="{"true" if required else "false"}"></div>')
 
     def select(name, label, options, hidden=False):
         opts = '<option value="-None-">-None-</option>' + "".join(f'<option value="{v}">{t}</option>' for v, t in options)
@@ -901,13 +894,12 @@ def contact_form(key, dark=False):
     reasons = [(r, r) for r in REASONS] + [("Other", "Other (Please share additional context below)")]
     return f"""<form class="form-card cform{' dark' if dark else ''}" novalidate>
   <h3>Book a free discovery call</h3>
-  <p class="form-sub">Tell us what’s going on. We’ll follow up to schedule.</p>
   <div class="field-row">{text("first", "First Name", 40)}{text("last", "Last Name", 80)}</div>
-  <div class="field-row">{text("email", "Email", 100, "email")}{text("phone", "Phone", 30, "tel")}</div>
+  <div class="field-row">{text("email", "Email", 100, "email")}{text("phone", "Phone", 30, "tel", required=False)}</div>
   {select("reason", "What's the main reason you're reaching out right now?", reasons)}
   {select("who", "Are you reaching out for yourself or someone else?", [("Yes", "Self"), ("No", "Someone Else")], hidden=True)}
   <div class="field"><label for="{key}-more">Tell Us More<span class="req more-req" hidden> *</span></label><textarea id="{key}-more" name="more" rows="3" aria-required="false"></textarea></div>
-  {select("source", "How did you find us?", SOURCES)}
+  <input type="hidden" name="source" value="Web Search (Organic)">
   <div class="consent">
     <input type="checkbox" id="{key}-consent" name="consent" autocomplete="off" required aria-required="true">
     <label for="{key}-consent"><span class="req">*</span> By clicking here you consent to receive sms customer care-related or one-on-one communication messages from New Frontiers. Message frequency may vary. Standard Message and Data Rates may apply. Reply STOP to opt out. Reply Help for help. <a href="https://nfil.net/resources/privacy-policy/" target="_blank" rel="noopener">Privacy Policy and Terms.</a></label>
@@ -937,7 +929,7 @@ document.querySelectorAll('.cform').forEach(function(f){
   function fail(msg,x){alert(msg);x.focus();return false}
   f.addEventListener('submit',function(e){
     e.preventDefault(); done.hidden=true;
-    var req=[['first','First Name'],['last','Last Name'],['email','Email'],['phone','Phone'],['reason','Coaching Needs'],['who','Are you reaching out for yourself or someone else'],['source','How did you find us']];
+    var req=[['first','First Name'],['last','Last Name'],['email','Email'],['reason','Coaching Needs'],['who','Are you reaching out for yourself or someone else']];
     if(el.reason.value==='Other') req.push(['more','Tell Us More']);
     for(var i=0;i<req.length;i++){
       var x=el[req[i][0]];
@@ -957,9 +949,41 @@ document.querySelectorAll('.cform').forEach(function(f){
 
 PROOF_POINT = """<p class="proof-point"><b>2,750+</b><span>clients since 2012</span></p>"""
 
-WWH_STUDENT = WWH_ACADEMIC.replace('starting, planning, organizing and studying', 'executive function skills')
+WWH_STUDENT = WWH_ACADEMIC.replace('starting, planning, organizing and studying — done on real schoolwork.', 'starting, planning and follow-through.').replace('High school and college students', 'Elementary, high school and college students')
+
+SESSION_STEPS = [
+    ("Review", "What got done", "Wins first, and small ones count."),
+    ("Assess", "What’s stuck", "What’s due and what’s been avoided."),
+    ("Strategize", "The hard part, together", "Break it down and start the first step."),
+    ("Plan", "Write the week", "Real times, in the tool you already use."),
+]
+STEPS_E = '<ol class="ssteps">' + "".join(
+    f'<li style="--i:{i}"><span class="sbar"></span><p class="k"><span class="n">{i + 1}</span>{k}</p><h3>{h}</h3><p>{p}</p></li>'
+    for i, (k, h, p) in enumerate(SESSION_STEPS)
+) + "</ol>"
+STEPS_JS = """<script>
+(function(){var s=document.querySelector('.ssteps');if(!s||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+s.classList.add('wait');var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){s.classList.remove('wait');o.disconnect()}},{threshold:.4});o.observe(s)})();
+</script>"""
 
 _d_head, _d_rest = STU_D.split('<section class="band-sky form-sect lift" id="form-top">')
+for _old, _new in [
+    (form(), contact_form("top")),
+    (form(dark=True), contact_form("bottom", dark=True)),
+    (" On video, of course.", ""),
+    ("<h2>What happens on the call</h2>", '<h2 style="max-width:none">What happens in each coaching session</h2>'),
+    (SCRUB, STEPS_E),
+    (">After the call<", ">After the session<"),
+    (">Midweek<", ">Between sessions<"),
+    ("Same coach. Two people relieved.", "One coach, support for the whole family"),
+    ("No driving. No nightly reminders.", "Fewer reminders, less tension at home"),
+    ('<h2 style="color:#fff">All you need</h2><p>Not tutoring, not therapy — coaching that works alongside both.</p>',
+     '<h2 style="color:#fff">All you need for the sessions</h2><p>No special equipment or preparation required.</p>'),
+    ("Not a daily app.</p></div>\n      </div>",
+     'Not a daily app.</p></div>\n      </div>\n      <p class="alongside">Not tutoring, not therapy — coaching that works alongside both.</p>'),
+]:
+    assert _old in _d_rest, _old[:40]
+    _d_rest = _d_rest.replace(_old, _new)
 STU_E = f"""
   <section class="bg-glow hero hero-e">
     <div class="wrap hero-grid" style="align-items:center">
@@ -977,7 +1001,7 @@ STU_E = f"""
     <div class="wrap wwh-e">{WWH_STUDENT}</div>
   </section>
 
-  <section class="band-sky form-sect lift" id="form-top">""" + _d_rest.replace(form(), contact_form("top")).replace(form(dark=True), contact_form("bottom", dark=True)) + CONTACT_FORM_JS
+  <section class="band-sky form-sect lift" id="form-top">""" + _d_rest + CONTACT_FORM_JS + STEPS_JS
 
 E_CSS = """
 .hero-e{padding-bottom:clamp(3rem,6vw,4.5rem)}
@@ -996,6 +1020,18 @@ E_CSS = """
   .wwh-e .wwh li+li{border-left:0;border-top:1.5px solid var(--line-light)}
 }
 @media(max-width:520px){.proof-point{border-left:0;padding:0}}
+.ssteps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.sbar{display:block;height:6px;border-radius:3px;background:var(--line-light);overflow:hidden;margin-bottom:18px}
+.sbar::after{content:"";display:block;height:100%;background:var(--blue);transform-origin:left;transition:transform .45s ease calc(var(--i)*.25s)}
+.ssteps.wait .sbar::after{transform:scaleX(0);transition:none}
+.ssteps .k{display:flex;align-items:center;gap:8px;font-size:.78rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--blue-deep);margin-bottom:8px}
+.ssteps .n{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--sky);letter-spacing:0}
+.ssteps h3{margin-bottom:6px;font-size:1.05rem}
+.ssteps p:not(.k){color:var(--on-light-mute);font-size:.98rem;line-height:1.5}
+@media(max-width:900px){.ssteps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.ssteps{grid-template-columns:minmax(0,1fr)}.sbar{display:none}}
+.alongside{margin-top:22px;text-align:center;color:var(--on-light-mute);font-size:1rem}
+.cform h3{margin-bottom:18px}
 .cform [hidden]{display:none!important}
 .cform .req{color:#D93025}
 .cform.dark .req{color:#FF8A80}

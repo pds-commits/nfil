@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="_shared.css?v=23">
+  <link rel="stylesheet" href="_shared.css?v=24">
   <style>
 .hero{padding:clamp(2.75rem,6vw,4.75rem) 0 clamp(3.5rem,7vw,6rem)}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,64px);align-items:start}
@@ -36,6 +36,18 @@
   .wwh-e .wwh li+li{border-left:0;border-top:1.5px solid var(--line-light)}
 }
 @media(max-width:520px){.proof-point{border-left:0;padding:0}}
+.ssteps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.sbar{display:block;height:6px;border-radius:3px;background:var(--line-light);overflow:hidden;margin-bottom:18px}
+.sbar::after{content:"";display:block;height:100%;background:var(--blue);transform-origin:left;transition:transform .45s ease calc(var(--i)*.25s)}
+.ssteps.wait .sbar::after{transform:scaleX(0);transition:none}
+.ssteps .k{display:flex;align-items:center;gap:8px;font-size:.78rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--blue-deep);margin-bottom:8px}
+.ssteps .n{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--sky);letter-spacing:0}
+.ssteps h3{margin-bottom:6px;font-size:1.05rem}
+.ssteps p:not(.k){color:var(--on-light-mute);font-size:.98rem;line-height:1.5}
+@media(max-width:900px){.ssteps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.ssteps{grid-template-columns:minmax(0,1fr)}.sbar{display:none}}
+.alongside{margin-top:22px;text-align:center;color:var(--on-light-mute);font-size:1rem}
+.cform h3{margin-bottom:18px}
 .cform [hidden]{display:none!important}
 .cform .req{color:#D93025}
 .cform.dark .req{color:#FF8A80}
@@ -89,8 +101,8 @@
     </div>
     <div class="wrap wwh-e">
 <ul class="wwh">
-  <li><b>What it is</b><span>One-on-one coaching for executive function skills — done on real schoolwork.</span></li>
-  <li><b>Who it’s for</b><span>High school and college students, and the parents supporting them.</span></li>
+  <li><b>What it is</b><span>One-on-one coaching for starting, planning and follow-through.</span></li>
+  <li><b>Who it’s for</b><span>Elementary, high school and college students, and the parents supporting them.</span></li>
   <li><b>How it works</b><span>One or two video sessions a week, a written plan after each, and a quick check-in between when it helps.</span></li>
 </ul></div>
   </section>
@@ -112,13 +124,12 @@
       </div>
       <form class="form-card cform" novalidate>
   <h3>Book a free discovery call</h3>
-  <p class="form-sub">Tell us what’s going on. We’ll follow up to schedule.</p>
   <div class="field-row"><div class="field"><label for="top-first">First Name <span class="req">*</span></label><input type="text" inputmode="text" id="top-first" name="first" maxlength="40" aria-required="true"></div><div class="field"><label for="top-last">Last Name <span class="req">*</span></label><input type="text" inputmode="text" id="top-last" name="last" maxlength="80" aria-required="true"></div></div>
-  <div class="field-row"><div class="field"><label for="top-email">Email <span class="req">*</span></label><input type="text" inputmode="email" id="top-email" name="email" maxlength="100" aria-required="true"></div><div class="field"><label for="top-phone">Phone <span class="req">*</span></label><input type="text" inputmode="tel" id="top-phone" name="phone" maxlength="30" aria-required="true"></div></div>
+  <div class="field-row"><div class="field"><label for="top-email">Email <span class="req">*</span></label><input type="text" inputmode="email" id="top-email" name="email" maxlength="100" aria-required="true"></div><div class="field"><label for="top-phone">Phone</label><input type="text" inputmode="tel" id="top-phone" name="phone" maxlength="30" aria-required="false"></div></div>
   <div class="field" data-row="reason"><label for="top-reason">What's the main reason you're reaching out right now? <span class="req">*</span></label><select id="top-reason" name="reason" aria-required="true"><option value="-None-">-None-</option><option value="Academics / school support (Build confidence, structure, and skills for school and coursework)">Academics / school support (Build confidence, structure, and skills for school and coursework)</option><option value="Career development (Navigate job search, career changes, and next steps)">Career development (Navigate job search, career changes, and next steps)</option><option value="College transition (Prepare for independence, structure, and success in college)">College transition (Prepare for independence, structure, and success in college)</option><option value="Elementary Executive Function enrichment (Develop foundational skills, flexibility, resilience)">Elementary Executive Function enrichment (Develop foundational skills, flexibility, resilience)</option><option value="Executive functioning / self-management (Improve organization, focus, follow-through)">Executive functioning / self-management (Improve organization, focus, follow-through)</option><option value="Life management (Create effective routines and take ownership of daily responsibilities)">Life management (Create effective routines and take ownership of daily responsibilities)</option><option value="Social or communication skills (Strengthen relationships, flexibility, conflict)">Social or communication skills (Strengthen relationships, flexibility, conflict)</option><option value="Work performance (Improve productivity, communication, balance)">Work performance (Improve productivity, communication, balance)</option><option value="Other">Other (Please share additional context below)</option></select></div>
   <div class="field" data-row="who" hidden><label for="top-who">Are you reaching out for yourself or someone else? <span class="req">*</span></label><select id="top-who" name="who" aria-required="true"><option value="-None-">-None-</option><option value="Yes">Self</option><option value="No">Someone Else</option></select></div>
   <div class="field"><label for="top-more">Tell Us More<span class="req more-req" hidden> *</span></label><textarea id="top-more" name="more" rows="3" aria-required="false"></textarea></div>
-  <div class="field" data-row="source"><label for="top-source">How did you find us? <span class="req">*</span></label><select id="top-source" name="source" aria-required="true"><option value="-None-">-None-</option><option value="Web Search (Organic)">Web Search</option><option value="Referral">Professional Referral</option><option value="Social media">Social media</option><option value="Current/Past Client">Friend/Colleague</option><option value="Other">Other</option></select></div>
+  <input type="hidden" name="source" value="Web Search (Organic)">
   <div class="consent">
     <input type="checkbox" id="top-consent" name="consent" autocomplete="off" required aria-required="true">
     <label for="top-consent"><span class="req">*</span> By clicking here you consent to receive sms customer care-related or one-on-one communication messages from New Frontiers. Message frequency may vary. Standard Message and Data Rates may apply. Reply STOP to opt out. Reply Help for help. <a href="https://nfil.net/resources/privacy-policy/" target="_blank" rel="noopener">Privacy Policy and Terms.</a></label>
@@ -135,18 +146,19 @@
 
   <section class="band-white sect">
     <div class="wrap">
-      <div class="sect-head"><h2>What happens on the call</h2><p>The same rhythm every session, so it turns into a habit.</p></div>
-      <div class="scrub"><div class="scrub-ends"><span>Start of the call</span><span>End of the call</span></div><div class="scrub-bar"><i class="played" style="flex:18"></i><i class="played" style="flex:24"></i><i class="" style="flex:34"></i><i class="" style="flex:24"></i><span class="scrub-head" style="left:42%"></span></div><div class="scrub-ch"><div style="flex:18"><p class="k">Check in</p><h3>What got done</h3><p>Wins first — small ones count.</p></div><div style="flex:24"><p class="k">Open it up</p><h3>Screens shared</h3><p>Your portal, your planner, what’s due.</p></div><div style="flex:34"><p class="k">Start it</p><h3>The hard part, together</h3><p>The avoided task gets its first step — live.</p></div><div style="flex:24"><p class="k">Plan it</p><h3>Write the week</h3><p>Real times, in the tool you already use.</p></div></div></div>
+      <div class="sect-head"><h2 style="max-width:none">What happens in each coaching session</h2><p>The same rhythm every session, so it turns into a habit.</p></div>
+      <ol class="ssteps"><li style="--i:0"><span class="sbar"></span><p class="k"><span class="n">1</span>Review</p><h3>What got done</h3><p>Wins first, and small ones count.</p></li><li style="--i:1"><span class="sbar"></span><p class="k"><span class="n">2</span>Assess</p><h3>What’s stuck</h3><p>What’s due and what’s been avoided.</p></li><li style="--i:2"><span class="sbar"></span><p class="k"><span class="n">3</span>Strategize</p><h3>The hard part, together</h3><p>Break it down and start the first step.</p></li><li style="--i:3"><span class="sbar"></span><p class="k"><span class="n">4</span>Plan</p><h3>Write the week</h3><p>Real times, in the tool you already use.</p></li></ol>
       <div class="after">
-        <div><span class="k">After the call</span><p>A written recap with the plan for the week.</p></div>
-        <div><span class="k">Midweek</span><p>A quick check-in, if it helps. Not a daily app.</p></div>
+        <div><span class="k">After the session</span><p>A written recap with the plan for the week.</p></div>
+        <div><span class="k">Between sessions</span><p>A quick check-in, if it helps. Not a daily app.</p></div>
       </div>
+      <p class="alongside">Not tutoring, not therapy — coaching that works alongside both.</p>
     </div>
   </section>
 
   <section class="band-light sect">
     <div class="wrap">
-      <div class="sect-head"><h2>Same coach. Two people relieved.</h2></div>
+      <div class="sect-head"><h2>One coach, support for the whole family</h2></div>
       <div class="dual">
         <div class="dual-card" style="background:var(--sky-2)">
           <p class="k">If you’re the student</p>
@@ -155,7 +167,7 @@
         </div>
         <div class="dual-card" style="background:var(--sand);border-color:var(--sand-line)">
           <p class="k">If you’re the parent</p>
-          <h3>No driving. No nightly reminders.</h3>
+          <h3>Fewer reminders, less tension at home</h3>
           <p>The coach holds the structure, so you can step back — and home can feel like home again.</p>
         </div>
       </div>
@@ -164,7 +176,7 @@
 
   <section class="bg-grid-dark band-dark sect">
     <div class="wrap">
-      <div class="sect-head"><h2 style="color:#fff">All you need</h2><p>Not tutoring, not therapy — coaching that works alongside both.</p></div>
+      <div class="sect-head"><h2 style="color:#fff">All you need for the sessions</h2><p>No special equipment or preparation required.</p></div>
       <div class="kit">
         <div><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg></span><div><b>A laptop or tablet</b><span>With a camera and mic.</span></div></div>
         <div><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><div><b>A quiet-ish spot</b><span>Bedroom, dorm, library room.</span></div></div>
@@ -177,18 +189,17 @@
     <div class="wrap bottom-grid">
       <div>
         <h2 style="color:#fff">Start with one call.</h2>
-        <p class="lede">A free 30-minute discovery call — for you, or for someone you’re supporting. On video, of course.</p>
+        <p class="lede">A free 30-minute discovery call — for you, or for someone you’re supporting.</p>
         
       </div>
       <form class="form-card cform dark" novalidate>
   <h3>Book a free discovery call</h3>
-  <p class="form-sub">Tell us what’s going on. We’ll follow up to schedule.</p>
   <div class="field-row"><div class="field"><label for="bottom-first">First Name <span class="req">*</span></label><input type="text" inputmode="text" id="bottom-first" name="first" maxlength="40" aria-required="true"></div><div class="field"><label for="bottom-last">Last Name <span class="req">*</span></label><input type="text" inputmode="text" id="bottom-last" name="last" maxlength="80" aria-required="true"></div></div>
-  <div class="field-row"><div class="field"><label for="bottom-email">Email <span class="req">*</span></label><input type="text" inputmode="email" id="bottom-email" name="email" maxlength="100" aria-required="true"></div><div class="field"><label for="bottom-phone">Phone <span class="req">*</span></label><input type="text" inputmode="tel" id="bottom-phone" name="phone" maxlength="30" aria-required="true"></div></div>
+  <div class="field-row"><div class="field"><label for="bottom-email">Email <span class="req">*</span></label><input type="text" inputmode="email" id="bottom-email" name="email" maxlength="100" aria-required="true"></div><div class="field"><label for="bottom-phone">Phone</label><input type="text" inputmode="tel" id="bottom-phone" name="phone" maxlength="30" aria-required="false"></div></div>
   <div class="field" data-row="reason"><label for="bottom-reason">What's the main reason you're reaching out right now? <span class="req">*</span></label><select id="bottom-reason" name="reason" aria-required="true"><option value="-None-">-None-</option><option value="Academics / school support (Build confidence, structure, and skills for school and coursework)">Academics / school support (Build confidence, structure, and skills for school and coursework)</option><option value="Career development (Navigate job search, career changes, and next steps)">Career development (Navigate job search, career changes, and next steps)</option><option value="College transition (Prepare for independence, structure, and success in college)">College transition (Prepare for independence, structure, and success in college)</option><option value="Elementary Executive Function enrichment (Develop foundational skills, flexibility, resilience)">Elementary Executive Function enrichment (Develop foundational skills, flexibility, resilience)</option><option value="Executive functioning / self-management (Improve organization, focus, follow-through)">Executive functioning / self-management (Improve organization, focus, follow-through)</option><option value="Life management (Create effective routines and take ownership of daily responsibilities)">Life management (Create effective routines and take ownership of daily responsibilities)</option><option value="Social or communication skills (Strengthen relationships, flexibility, conflict)">Social or communication skills (Strengthen relationships, flexibility, conflict)</option><option value="Work performance (Improve productivity, communication, balance)">Work performance (Improve productivity, communication, balance)</option><option value="Other">Other (Please share additional context below)</option></select></div>
   <div class="field" data-row="who" hidden><label for="bottom-who">Are you reaching out for yourself or someone else? <span class="req">*</span></label><select id="bottom-who" name="who" aria-required="true"><option value="-None-">-None-</option><option value="Yes">Self</option><option value="No">Someone Else</option></select></div>
   <div class="field"><label for="bottom-more">Tell Us More<span class="req more-req" hidden> *</span></label><textarea id="bottom-more" name="more" rows="3" aria-required="false"></textarea></div>
-  <div class="field" data-row="source"><label for="bottom-source">How did you find us? <span class="req">*</span></label><select id="bottom-source" name="source" aria-required="true"><option value="-None-">-None-</option><option value="Web Search (Organic)">Web Search</option><option value="Referral">Professional Referral</option><option value="Social media">Social media</option><option value="Current/Past Client">Friend/Colleague</option><option value="Other">Other</option></select></div>
+  <input type="hidden" name="source" value="Web Search (Organic)">
   <div class="consent">
     <input type="checkbox" id="bottom-consent" name="consent" autocomplete="off" required aria-required="true">
     <label for="bottom-consent"><span class="req">*</span> By clicking here you consent to receive sms customer care-related or one-on-one communication messages from New Frontiers. Message frequency may vary. Standard Message and Data Rates may apply. Reply STOP to opt out. Reply Help for help. <a href="https://nfil.net/resources/privacy-policy/" target="_blank" rel="noopener">Privacy Policy and Terms.</a></label>
@@ -218,7 +229,7 @@ document.querySelectorAll('.cform').forEach(function(f){
   function fail(msg,x){alert(msg);x.focus();return false}
   f.addEventListener('submit',function(e){
     e.preventDefault(); done.hidden=true;
-    var req=[['first','First Name'],['last','Last Name'],['email','Email'],['phone','Phone'],['reason','Coaching Needs'],['who','Are you reaching out for yourself or someone else'],['source','How did you find us']];
+    var req=[['first','First Name'],['last','Last Name'],['email','Email'],['reason','Coaching Needs'],['who','Are you reaching out for yourself or someone else']];
     if(el.reason.value==='Other') req.push(['more','Tell Us More']);
     for(var i=0;i<req.length;i++){
       var x=el[req[i][0]];
@@ -234,6 +245,9 @@ document.querySelectorAll('.cform').forEach(function(f){
     done.hidden=false;
   });
 });
+</script><script>
+(function(){var s=document.querySelector('.ssteps');if(!s||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+s.classList.add('wait');var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){s.classList.remove('wait');o.disconnect()}},{threshold:.4});o.observe(s)})();
 </script>
   <footer class="footer-mini">
     <div class="wrap">

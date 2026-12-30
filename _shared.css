@@ -498,8 +498,8 @@ ul{margin:0;padding:0;list-style:none}
 .scrub-ch p{color:var(--on-light-mute);font-size:.98rem;line-height:1.5}
 .scrub-ends{display:flex;justify-content:space-between;font-size:.8rem;font-weight:600;color:var(--on-light-mute);margin-bottom:10px}
 .after{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:34px}
-.after div{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1.5px solid var(--line-light);border-radius:14px;padding:16px 18px}
-.after .k{flex:none;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--blue-deep);background:var(--sky);padding:4px 9px;border-radius:999px;margin-top:2px}
+.after div{display:flex;gap:14px;align-items:center;background:#fff;border:1.5px solid var(--line-light);border-radius:14px;padding:16px 18px}
+.after .k{flex:none;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--blue-deep);background:var(--sky);padding:6px 10px;line-height:1.2;border-radius:999px}
 .after p{font-size:1rem;line-height:1.45}
 
 /* ---------- kit row ---------- */
