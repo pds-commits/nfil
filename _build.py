@@ -988,7 +988,7 @@ STU_E = f"""
   <section class="bg-glow hero hero-e">
     <div class="wrap hero-grid" style="align-items:center">
       <div>
-        <p class="eyebrow" style="color:var(--blue-deep)">Virtual · high school &amp; college</p>
+        <p class="eyebrow" style="color:var(--blue-deep)">Elementary through college</p>
         <h1>Executive Function Coaching for Students</h1>
         <p class="beat on-light">You don’t have to figure it out alone at your desk.</p>
         <p class="beat-support on-light">One-on-one video sessions on this week’s real assignments: screens shared, the week planned, and the first step started together.</p>
